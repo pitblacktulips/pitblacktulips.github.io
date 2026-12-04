@@ -6,9 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <title>OhHey: see your friends more</title>
 <link rel="icon" type="image/png" href="../images/app/icon-32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
 <script>try{var t=localStorage.getItem("ohhey-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){/* storage off: follow the device setting */}</script>
 <style>
+/* Fonts come from the site itself, never Google: a visit tells nobody else anything. Figtree (variable 400-800, Latin)
+   is the live site's own file; Caveat 600 is the full Latin set, as this page writes many handwritten words. */
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/figtree-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/caveat-600-latin.woff2) format('woff2'); }
 :root {
   --page: #FFFAF5; --sun-soft: #F2E8DC; --sun: #F28C28; --coral: #F26A55; --coral-deep: #C23A27; --terra: #B8502E;
   --brick: #6E2214; --green: #2E7D5B; --ink: #2A1714; --ink-soft: #6B5550; --card: #FFFFFF;
@@ -41,7 +44,8 @@ img { max-width: 100%; display: block; }
 p { margin: 0; }
 h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
 .wrap { max-width: 1140px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+.closing :focus-visible, .stage :focus-visible { outline-color: #fff; }
 section { padding-block: 104px; }
 section[id] { scroll-margin-top: 72px; }
 @media (max-width: 780px) { section { padding-block: 64px; } }
@@ -413,7 +417,7 @@ footer a { text-decoration: none; }
         <div class="box"><b>Your iCloud or Google Drive</b>in a folder only OhHey can open</div>
         <div class="gone"><s>OhHey’s servers</s><span class="hand">don’t exist</span></div>
       </div>
-      <p class="fine2">The only things that ever reach us: a crash report, if you choose to send it, and a receipt if you buy Premium. Neither says who your friends are.</p>
+      <p class="fine2">The only things that ever reach us: a crash report (sent unless you turn it off, and never with names or notes) and a receipt if you buy Premium. Neither says who your friends are.</p>
     </div>
     <ul>
       <li><b>No account</b><span>Open the app and start.</span></li>
@@ -494,6 +498,8 @@ footer a { text-decoration: none; }
     const f = FRIENDS[Number(b.dataset.i)]; f.seen = -skip; f.touched = -skip; render();
   });
   render();
+  // Light/dark changed (the switch or the phone's setting): redraw so the rings take the new colours.
+  document.addEventListener('ohhey-theme', render);
 
   // The hero chat plays out once on load; "play it again" replays it.
   const q = (sel) => document.querySelector('.screen ' + sel) || document.querySelector(sel);
@@ -524,7 +530,8 @@ footer a { text-decoration: none; }
     const dark = matchMedia('(prefers-color-scheme: dark)');
     const now = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
     const show = () => { const m = now(); root.dataset.modeNow = m; label.textContent = m === 'dark' ? 'Light' : 'Dark';
-      btn.setAttribute('aria-label', m === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); };
+      btn.setAttribute('aria-label', m === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      document.dispatchEvent(new Event('ohhey-theme')); };
     btn.addEventListener('click', () => { root.dataset.theme = now() === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('ohhey-theme', root.dataset.theme); } catch (e) { /* storage off: the choice lasts until the page closes */ }
       show(); });
