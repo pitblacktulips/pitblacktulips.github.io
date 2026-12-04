@@ -9,23 +9,23 @@
 <script>try{var t=localStorage.getItem("ohhey-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
 @font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/figtree-latin.woff2) format('woff2'); }
-@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/caveat-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Delicious Handrawn'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/delicious-handrawn-400-latin.woff2) format('woff2'); }
 :root {
-  --page: #FFFFFF; --sun-soft: #F3F1EF; --sun: #E89A0C; --coral: #E04A35; --coral-deep: #C23A27; --terra: #9E2A1E;
-  --brick: #3A3634; --green: #2E7D5B; --ink: #1C1A19; --ink-soft: #5C5755; --card: #FFFFFF;
+  --page: #FFFFFF; --sun-soft: #F5F3F1; --sun: #E89A0C; --coral: #D13F2B; --coral-deep: #C23A27; --terra: #9E2A1E;
+  --brick: #3A3634; --green: #25784A; --ink: #1C1A19; --ink-soft: #5C5755; --card: #FFFFFF;
   --line: rgba(28, 26, 25, .1); --shadow: rgba(28, 26, 25, .22);
-  --r-ok: var(--green); --r-soon: var(--sun); --priv: #E9F3ED; --on-red: #FFFFFF; --red-fill: #C23A27;
+  --r-ok: var(--green); --r-soon: #2C68A0; --r-late: #9E4A12; --priv: #E9F3ED; --on-red: #FFFFFF; --red-fill: #C23A27;
   --sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-  --hand: 'Caveat', 'Bradley Hand', cursive;
+  --hand: 'Delicious Handrawn', 'Bradley Hand', cursive;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --page: #151515; --sun-soft: #1F1F1F; --sun: #F2B233; --coral: #D9432F; --coral-deep: #F0705A; --terra: #8A2418;
-    --brick: #4A4644; --green: #5CC08F; --ink: #F4F2F1; --ink-soft: #B3AEAC; --card: #242424; --line: rgba(244, 242, 241, .12);
-    --shadow: rgba(0, 0, 0, .5); --on-red: #FFFFFF; --red-fill: #C23A27; --priv: #14231A; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --page: #151515; --sun-soft: #1F1F1F; --sun: #F2B233; --coral: #C23A27; --coral-deep: #F0705A; --terra: #8A2418;
+    --brick: #4A4644; --green: #5CC48A; --ink: #F4F2F1; --ink-soft: #B3AEAC; --card: #242424; --line: rgba(244, 242, 241, .12);
+    --shadow: rgba(0, 0, 0, .5); --on-red: #FFFFFF; --red-fill: #C23A27; --priv: #14231A; --r-soon: #8EB8E8; --r-late: #F2B27A; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --page: #151515; --sun-soft: #1F1F1F; --sun: #F2B233; --coral: #D9432F; --coral-deep: #F0705A; --terra: #8A2418;
-    --brick: #4A4644; --green: #5CC08F; --ink: #F4F2F1; --ink-soft: #B3AEAC; --card: #242424; --line: rgba(244, 242, 241, .12);
-    --shadow: rgba(0, 0, 0, .5); --on-red: #FFFFFF; --red-fill: #C23A27; --priv: #14231A; color-scheme: dark; }
+:root[data-theme="dark"] { --page: #151515; --sun-soft: #1F1F1F; --sun: #F2B233; --coral: #C23A27; --coral-deep: #F0705A; --terra: #8A2418;
+    --brick: #4A4644; --green: #5CC48A; --ink: #F4F2F1; --ink-soft: #B3AEAC; --card: #242424; --line: rgba(244, 242, 241, .12);
+    --shadow: rgba(0, 0, 0, .5); --on-red: #FFFFFF; --red-fill: #C23A27; --priv: #14231A; --r-soon: #8EB8E8; --r-late: #F2B27A; color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
 .mode { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); font: 600 14px var(--sans); cursor: pointer; }
 .mode:hover { border-color: var(--ink-soft); }
@@ -229,6 +229,7 @@ details p { margin-top: 10px; color: var(--ink-soft); max-width: 60ch; }
 .closing .hand { color: #fff; font-size: clamp(44px, 6vw, 64px); display: block; transform: rotate(-4deg); line-height: 1; }
 .closing h2 { font-size: clamp(36px, 5vw, 60px); margin-top: 10px; }
 .closing p { margin: 16px auto 0; max-width: 46ch; font-size: 18px; }
+.closing .closer { margin: 22px auto 4px; text-align: left; color: var(--ink); transform: rotate(-1.5deg); }
 .closing .btn { background: #fff; color: #1C1A19; margin-top: 28px; box-shadow: 0 14px 26px -14px rgba(0,0,0,.4); }
 footer { padding-block: 28px; font-size: 14px; color: var(--ink-soft); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -279,7 +280,7 @@ footer a { text-decoration: none; }
     <div>
       <span class="aside" aria-hidden="true">we all say it<svg viewBox="0 0 46 34"><path d="M4 6 C 22 4, 34 12, 36 28 M 29 22 L 36 29 L 42 21"/></svg></span>
       <h1>For everyone who keeps saying “we should catch up”.</h1>
-      <p class="lead">OhHey is the friend who gets everyone together. It shows who you haven’t seen in a while, who’s free when you are, and opens the chat with a message ready to send.</p>
+      <p class="lead">OhHey is the friend who gets everyone together. It shows who you haven’t seen in a while and what they told you last time, who’s free when you are, and opens the chat with a message ready to send.</p>
       <div class="cta"><a class="btn" href="#early">Get early access</a><small>Coming to iPhone and Android</small></div>
       <div class="home"><div class="ph" aria-hidden="true">♥</div><div><b>Your list stays on your phone.</b><span>You don’t make an account, and OhHey has no server to send it to. Only you can see it.</span></div></div>
     </div>
@@ -303,7 +304,7 @@ footer a { text-decoration: none; }
 <section class="statement">
   <div class="wrap">
     <h2>Weeks turn into months so quickly.</h2>
-    <p>Then it starts to feel awkward to get in touch. It happens to anyone with a busy life, and especially to <a href="../adhd.html">people with ADHD</a>. OhHey keeps track of when you last saw everyone, so you don’t have to.</p>
+    <p>Then it starts to feel awkward to get in touch. It happens to anyone with a busy life, and especially to <a href="../adhd.html">people with ADHD</a>. OhHey speaks up before it gets that far, with a message ready to send, so a gap turns into a plan.</p>
     <div class="hellos" aria-hidden="true"><span><span class="hand">oh hey!</span> Long time no see</span><span>Coffee on Sunday?</span><span><span class="hand">oh hey!</span> How was the move?</span><span>Happy birthday!!</span></div>
   </div>
 </section>
@@ -342,7 +343,7 @@ footer a { text-decoration: none; }
           </div>
         </div>
         <h3>A little “oh hey” at the right moment</h3>
-        <p>One friend at a time, with a message ready to send. If the timing’s wrong, snooze it.</p>
+        <p>One friend at a time, with what they told you last time and a message ready to send. If the timing’s wrong, snooze it.</p>
       </div>
     </div>
       </div>
@@ -359,8 +360,8 @@ footer a { text-decoration: none; }
       <p>The outer ring is meeting up, the inner ring is keeping in touch. They’re full when you’ve just seen someone, and run low as time goes by. Catch up and they fill back up.</p>
       <ul class="key">
         <li><i style="background:var(--r-ok)"></i><span><b>Green:</b> you’ve seen them lately</span></li>
-        <li><i style="background:var(--r-soon)"></i><span><b>Orange:</b> a catch-up would be nice soon</span></li>
-        <li><i style="background:var(--coral-deep)"></i><span><b>Red:</b> it’s been a while, say hey</span></li>
+        <li><i style="background:var(--r-soon)"></i><span><b>Blue:</b> due a catch-up this week</span></li>
+        <li><i style="background:var(--r-late)"></i><span><b>Orange:</b> it’s been a while, say hey</span></li>
       </ul>
     </div>
   </div>
@@ -429,6 +430,7 @@ footer a { text-decoration: none; }
 <section class="closing" id="early">
   <div class="wrap">
     <span class="hand">oh hey!</span>
+    <div class="ping closer" aria-hidden="true"><img src="../images/app/icon-192.png" alt=""><b>Time to catch up? <small>now</small></b><p>Last time: you said “we should catch up”.</p></div>
     <h2>Be the first to say hey.</h2>
     <p>OhHey is coming to iPhone and Android. Drop us a line at appohhey@gmail.com and we’ll let you know.</p>
     <a class="btn" href="mailto:appohhey@gmail.com?subject=Early%20access">Get early access</a>
@@ -439,15 +441,15 @@ footer a { text-decoration: none; }
 <script>
 {
   const FRIENDS = [
-    { name: 'Sam', ini: 'SJ', c: '#C23A27', meet: 30, touch: 7, seen: 9, touched: 2 },
-    { name: 'Priya', ini: 'PP', c: '#2E7D5B', meet: 14, touch: 7, seen: 5, touched: 1 },
-    { name: 'Jo', ini: 'JK', c: '#9E2A1E', meet: 21, touch: 10, seen: 23, touched: 8 },
-    { name: 'Rob', ini: 'RH', c: '#3A3634', meet: 60, touch: 30, seen: 4, touched: 4 },
+    { name: 'Sam', ini: 'SJ', c: '#2B7A78', meet: 30, touch: 7, seen: 9, touched: 2 },
+    { name: 'Priya', ini: 'PP', c: '#7A4FB0', meet: 14, touch: 7, seen: 5, touched: 1 },
+    { name: 'Jo', ini: 'JK', c: '#7A5A48', meet: 21, touch: 10, seen: 23, touched: 8 },
+    { name: 'Rob', ini: 'RH', c: '#5F6472', meet: 60, touch: 30, seen: 4, touched: 4 },
   ];
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   let skip = 0;
   const ring = (days, every) => { const left = every - days; return { left, rem: Math.max(0, Math.min(1, 1 - days / every)) }; };
-  const col = (s) => (s.left < 0 ? css('--coral-deep') : s.left <= 7 ? css('--r-soon') : css('--r-ok'));
+  const col = (s) => (s.left < 0 ? css('--r-late') : s.left <= 7 ? css('--r-soon') : css('--r-ok'));
   const arc = (r, s, w) => { const len = 2 * Math.PI * r; const full = s.left < 0 ? 1 : s.rem;
     return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${css('--line')}" stroke-width="${w}"/>` +
       `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col(s)}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(len * full).toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 60 60)"/>`; };
