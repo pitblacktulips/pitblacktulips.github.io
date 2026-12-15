@@ -60,7 +60,8 @@ p { margin: 0 0 14px; }
 /* Footer, as on the homepage */
 footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; }
-footer nav { display: flex; gap: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-block: -6px; }
+footer nav a { display: inline-block; padding-block: 6px; }
 footer a { color: inherit; text-decoration: none; }
 footer a:hover { color: var(--ink); }
 
