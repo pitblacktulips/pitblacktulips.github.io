@@ -270,7 +270,8 @@ details p { padding: 0 0 22px; color: var(--soft); max-width: 58ch; }
 .mail { font-weight: 600; color: var(--ink); user-select: all; }
 footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; }
-footer nav { display: flex; gap: 22px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-block: -6px; }
+footer nav a { display: inline-block; padding-block: 6px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .demo circle { transition: none !important; } }
@@ -323,7 +324,7 @@ footer a:hover { color: var(--ink); }
         <div class="device">
           <picture>
             <source srcset="images/app/home-dark.webp" media="(prefers-color-scheme: dark)" />
-            <img src="images/app/home-light.webp" alt="OhHey’s Home screen: who’s free right now, and the friends drifting a bit." width="402" height="874" fetchpriority="high" />
+            <img src="images/app/home-light.webp" alt="OhHey’s Home screen: who you could see now, and the friends drifting a bit." width="402" height="874" fetchpriority="high" />
           </picture>
         </div>
         <div class="demo" aria-label="Try it: the rings round each friend">
@@ -423,7 +424,7 @@ footer a:hover { color: var(--ink); }
             <div class="frame">
               <picture>
                 <source srcset="images/app/free-dark.webp" media="(prefers-color-scheme: dark)" />
-                <img src="images/app/free-light.webp" alt="Who’s around: friends nearby who are up for it at short notice and due a catch-up." width="402" height="874" loading="lazy" />
+                <img src="images/app/free-light.webp" alt="Who could I see?: friends nearby who are up for it at short notice and due a catch-up." width="402" height="874" loading="lazy" />
               </picture>
             </div>
             <h3>See who’s due, and who’s free</h3>
