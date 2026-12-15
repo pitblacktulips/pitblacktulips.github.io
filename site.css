@@ -1,10 +1,10 @@
 /* The privacy, terms, testers, features and ADHD pages, in the app's own look (the homepage, index.html, uses the same
-   colours): by day a soft lilac page with white cards, deep purple type, tangerine buttons with deep purple words on
+   colours): by day a blush-white page with white cards and a soft peach glow rising from the bottom of the screen, deep purple type, tangerine buttons with deep purple words on
    them and burnt orange for links and fine detail; by night navy-black with lifted cards, warm off-white type, a
    glowing orange, and a faint warm glow rising from the bottom of the screen. Hanken Grotesk (the app's title font)
    throughout. The colours are the app's (src/constants/theme.ts). */
 :root {
-  --page: #F5F3F9; --card: #FFFFFF; --panel: #ECE6F6; --line: #E2DAF0;
+  --page: #FFFAF8; --card: #FFFFFF; --panel: #FBF3F2; --line: #EFE3E2;
   --ink: #23113A; --soft: #62527A;
   --accent: #9F4210; --accent-soft: #FFE4D9; --fill: #DD7A4E; --on-fill: #23113A;
   --shadow: 35 17 58;
@@ -109,3 +109,11 @@ footer a:hover { color: var(--ink); }
 .group li b { color: var(--ink); font-weight: 700; }
 .premium { margin: 48px auto 0; max-width: 60ch; text-align: center; color: var(--soft); }
 .premium a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+
+/* By day, a soft peach glow rises from the bottom of the screen, where the night's embers glow; panels are outlined. */
+@media (prefers-color-scheme: light) {
+  body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; z-index: -2; pointer-events: none;
+    background: linear-gradient(to top, rgb(255 190 140 / .30), rgb(255 190 140 / 0)); }
+  .shot { box-shadow: 0 0 0 1px var(--line); }
+  .group { background: #FFFFFF; box-shadow: 0 0 0 1px var(--line); }
+}

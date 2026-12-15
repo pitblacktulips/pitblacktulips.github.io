@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="OhHey: turn “we should catch up” into plans. The app’s Home screen on a phone." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#F5F3F9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#EFE1F4" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#12141C" media="(prefers-color-scheme: dark)" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/app/icon-32.png?v=5" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/app/icon-192.png?v=5" />
@@ -25,23 +25,23 @@
   <link rel="preload" href="fonts/hanken-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css" />
   <style>
-/* Layout: the homepage (from prototype 5), in the app's own look. A calm structure: by day a soft lilac page with white
-   cards and lilac panels, deep purple type, tangerine buttons with deep purple words on them (never white), burnt
+/* Layout: the homepage, in the app's own look. A calm structure: by day a sunrise sky at the top over a
+   blush-white page with white cards, deep purple type, tangerine buttons with deep purple words on them (never white), burnt
    orange for a few highlighted words, links and fine detail, and a deep purple privacy band. By night navy-black with
    lifted cards, warm off-white type, a glowing orange, and a faint warm glow rising from the bottom of the screen.
    Lettering is Hanken Grotesk, the app's title font. The colours are the app's (src/constants/theme.ts). */
 :root {
-  --page: #F5F3F9;       /* the page: soft lilac */
+  --page: #FFFAF8;       /* the page: blush white */
   --card: #FFFFFF;       /* cards */
-  --panel: #ECE6F6;      /* sunken panels */
-  --line: #E2DAF0;       /* hairlines and borders */
+  --panel: #FBF3F2;      /* sunken panels: the faintest blush */
+  --line: #EFE3E2;       /* hairlines and borders */
   --ink: #23113A;        /* headings and body text: deep purple */
   --soft: #62527A;       /* secondary text */
   --accent: #9F4210;     /* links, highlighted words, focus ring, fine detail: burnt orange */
   --fill: #DD7A4E;       /* buttons: toasted tangerine */
   --on-fill: #23113A;    /* words on a button: deep purple, not white */
   --band: #23113A;       /* the privacy band */
-  --on-band: #F5F3F9;
+  --on-band: #FAF8F5;
   --on-band-soft: #D8CFE6;
   --on-band-hl: #EFA06F;
   --bezel: #23113A;      /* the phone frame round the screenshot */
@@ -51,7 +51,6 @@
   /* Initials circles: [background, initials] as in the app */
   --av1-bg: #E3F0EF; --av1-fg: #236B69; --av2-bg: #EEE8F6; --av2-fg: #6B43A0; --av3-bg: #E9EAEE; --av3-fg: #4F5462; --av4-bg: #EEEEDD; --av4-fg: #5E5E22;
   --sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-  --hand: 'Caveat', 'Bradley Hand', 'Comic Sans MS', cursive;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -97,9 +96,9 @@ header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 .textlink { font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; padding-block: 72px 96px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; padding-block: 64px 24px; }
 @media (max-width: 920px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 40px 72px; } }
-.hero h1 { font-size: clamp(42px, 6.2vw, 74px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 66px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
 .hero h1 .soft { color: var(--accent); }
 .hero .lead { margin-top: 24px; font-size: 20px; line-height: 1.55; color: var(--soft); max-width: 33ch; }
 .hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
@@ -107,51 +106,34 @@ header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 40px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 14.5px; color: var(--soft); }
 .facts b { color: var(--ink); font-weight: 600; }
 
-/* Hero visual: a real screen, with the rings demo floating over it */
-.visual { position: relative; min-height: 560px; }
-@media (max-width: 920px) { .visual { min-height: 0; display: flex; flex-direction: column; gap: 20px; } }
-.panel { position: absolute; inset: 0 0 0 60px; background: var(--panel); border-radius: 44px; }
-@media (max-width: 920px) { .panel { inset: 40px -24px 40px -24px; border-radius: 0; } }
-.device { position: relative; width: 270px; margin: 36px 0 0 120px; border-radius: 42px; padding: 9px; background: var(--bezel); box-shadow: 0 40px 70px -40px rgb(var(--shadow) / .55); }
+/* Hero visual: a real screen on a soft panel, nothing laid over it */
+.visual { background: var(--panel); border-radius: 44px; padding: 48px 24px 0; display: flex; justify-content: center; overflow: hidden; align-self: stretch; }
+@media (max-width: 920px) { .visual { align-self: auto; max-height: 520px; padding-top: 36px; } }
+@media (min-width: 921px) { .visual { padding-top: 56px; } }
+.device { width: min(330px, 80%); border-radius: 42px 42px 0 0; padding: 9px 9px 0; background: var(--bezel); box-shadow: 0 40px 70px -40px rgb(var(--shadow) / .55); align-self: flex-start; }
 .device picture { display: block; width: 100%; }
-.device img { border-radius: 34px; aspect-ratio: 390 / 760; object-fit: cover; object-position: top; width: 100%; height: auto; }
-@media (max-width: 920px) { .device { margin: 0 auto; width: 240px; } }
-.demo .note { position: absolute; bottom: -42px; left: 18px; font-family: var(--hand); font-size: 30px; color: var(--accent); transform: rotate(-3deg); white-space: nowrap; }
-@media (max-width: 920px) { .demo { margin-bottom: 40px; } }
-.demo { position: absolute; left: 0; bottom: 30px; width: min(390px, 100%); background: var(--card); border-radius: 24px; padding: 20px 20px 16px; box-shadow: 0 30px 60px -30px rgb(var(--shadow) / .45), 0 0 0 1px var(--line); }
-@media (max-width: 920px) { .demo { position: relative; left: auto; bottom: auto; width: 100%; } }
-.demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.demo-head b { font-size: 15px; color: var(--ink); }
-.demo-head span { font-size: 12.5px; color: var(--soft); }
-.faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 14px; }
-.f { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 6px 0; border-radius: 14px; font: inherit; color: inherit; cursor: pointer; }
-.f:hover { background: var(--page); }
-.f svg { width: 64px; height: 64px; }
-.f b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
-.f small { font-size: 11.5px; color: var(--soft); line-height: 1.3; text-align: center; min-height: 30px; font-variant-numeric: tabular-nums; }
-.slider { display: grid; grid-template-columns: auto minmax(0, 1fr) 70px; align-items: center; gap: 12px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.device img { border-radius: 34px 34px 0 0; aspect-ratio: 402 / 874; object-fit: cover; object-position: top; width: 100%; height: auto; }
+
+/* The rings section: the demo (tap a face, skip ahead) beside what the rings mean */
+.demo { background: var(--card); border-radius: 28px; padding: 24px 22px 18px; box-shadow: 0 30px 60px -36px rgb(var(--shadow) / .4), 0 0 0 1px var(--line); }
+.demo-head b { font-size: 18px; color: var(--ink); }
+.faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 16px; }
+.f { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; background: none; border: 0; padding: 8px 0; border-radius: 16px; font: inherit; color: inherit; cursor: pointer; }
+.f:hover { background: var(--panel); }
+.f svg { width: 100%; max-width: 76px; height: auto; }
+.f b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.f small { font-size: 12px; color: var(--soft); line-height: 1.3; text-align: center; min-height: 32px; font-variant-numeric: tabular-nums; }
+.slider { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
 .slider label { font-weight: 600; color: var(--ink); }
 .slider input { accent-color: var(--accent); width: 100%; }
 .slider output { text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
-
-/* Ring key, inside the demo and in "Reading the rings" */
-.key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: var(--soft); }
-.key span { display: inline-flex; align-items: center; gap: 6px; }
-.key a { margin-left: auto; color: var(--accent); font-weight: 600; text-decoration: none; }
-.key a:hover { text-decoration: underline; }
 .k-ring { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 99px; border: 2.5px solid var(--ok); }
 .k-ring.inner { width: 10px; height: 10px; margin: 2px; border-width: 2.5px; }
 .k-ring.big { width: 26px; height: 26px; border-width: 4px; margin-top: 2px; }
 .k-ring.inner.big { width: 18px; height: 18px; margin: 6px 4px 0; }
 
-.rings { border-top: 1px solid var(--line); }
-.rings-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
-@media (max-width: 920px) { .rings-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
-.ring-art { margin: 0; background: var(--panel); border-radius: 34px; padding: 40px 32px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.ring-art svg { width: min(240px, 100%); height: auto; }
-.ring-art figcaption { text-align: center; display: flex; flex-direction: column; gap: 2px; }
-.ring-art figcaption b { color: var(--ink); font-size: 18px; }
-.ring-art figcaption span { color: var(--soft); font-size: 14.5px; }
+.rings-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+@media (max-width: 920px) { .rings-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } .rings-copy { order: -1; } }
 .rings-copy h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.16; }
 .rings-copy .lead { margin-top: 16px; color: var(--soft); font-size: 18px; max-width: 48ch; }
 .ring-list { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 16px; }
@@ -164,7 +146,17 @@ header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 .rings-copy .hint { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
 .rings-copy .hint b { color: var(--ink); }
 
-.all-features { margin-top: 28px; text-align: center; }
+/* Everything in one place: a picture beside the list */
+.more-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+@media (max-width: 920px) { .more-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+.more-grid .frame { aspect-ratio: 1 / 1.05; }
+.more-grid h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.16; }
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 28px; border-top: 1px solid var(--line); }
+@media (max-width: 560px) { .features { grid-template-columns: minmax(0, 1fr); } }
+.feature { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.feature h3 { font-size: 18px; letter-spacing: -0.015em; }
+.feature p { font-size: 15.5px; color: var(--soft); }
+.all-features { margin-top: 24px; }
 .all-features a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .all-features a:hover { text-decoration: underline; }
 
@@ -172,7 +164,7 @@ header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb
 section[id] { scroll-margin-top: 72px; }
 section { padding-block: 112px; }
 @media (max-width: 780px) { section { padding-block: 72px; } }
-.statement { text-align: center; }
+.statement { text-align: center; padding-top: 72px; }
 .statement h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.14; letter-spacing: -0.03em; margin: 0 auto; max-width: 16ch; font-weight: 700; }
 .statement p { margin: 24px auto 0; max-width: 52ch; font-size: 19px; color: var(--soft); }
 
@@ -199,18 +191,20 @@ section { padding-block: 112px; }
   .lock { background: #232736; }
   .lock .screen { background: radial-gradient(120% 60% at 50% 105%, rgb(229 138 88 / .32), rgb(229 138 88 / 0) 70%), #12141C; }
 }
-.how { border-top: 1px solid var(--line); }
+.how { background: var(--panel); }
 .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.how .sec-head { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 780px) { .sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 .sec-head h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.16; font-weight: 700; }
 .sec-head p { color: var(--soft); font-size: 17px; max-width: 44ch; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
 @media (max-width: 920px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
 .step { display: flex; flex-direction: column; gap: 14px; }
-.frame { background: var(--panel); border-radius: 34px; aspect-ratio: 1 / .9; overflow: hidden; display: flex; justify-content: center; padding-top: 28px; }
+.frame { background: var(--card); border-radius: 34px; aspect-ratio: 1 / .9; overflow: hidden; display: flex; justify-content: center; padding-top: 28px; }
 .frame picture { display: block; width: 72%; max-width: 270px; }
 .frame img { width: 100%; height: auto; border-radius: 26px 26px 0 0; aspect-ratio: 390 / 560; object-fit: cover; object-position: top; box-shadow: 0 24px 40px -24px rgb(var(--shadow) / .5); }
-.frame.center { align-items: center; padding: 24px; }
+.frame.center { align-items: center; padding: 24px; aspect-ratio: auto; min-height: 250px; }
+@media (max-width: 420px) { .frame.center { padding: 14px; } .ping { grid-template-columns: 34px minmax(0, 1fr) 36px; gap: 3px 10px; padding: 12px; } .ping .ic { width: 34px; height: 34px; } .ping .pic { width: 36px; height: 36px; } }
 .step h3 { font-size: 21px; line-height: 1.25; letter-spacing: -0.02em; }
 .step p { color: var(--soft); font-size: 16px; }
 .ping { width: 100%; max-width: 340px; background: color-mix(in srgb, var(--card) 94%, transparent); border-radius: 20px; padding: 14px; display: grid; grid-template-columns: 38px minmax(0, 1fr) 44px; gap: 3px 12px; box-shadow: 0 24px 40px -26px rgb(var(--shadow) / .55), 0 0 0 1px var(--line); }
@@ -220,14 +214,8 @@ section { padding-block: 112px; }
 .ping b small { font-weight: 500; color: var(--soft); font-size: 12px; }
 .ping p { color: var(--soft); font-size: 13.5px; line-height: 1.4; }
 .ping .acts { grid-column: 2 / span 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.ping .acts span { font-size: 12px; font-weight: 600; background: var(--page); color: var(--ink); border-radius: 99px; padding: 5px 11px; white-space: nowrap; }
+.ping .acts span { font-size: 12px; font-weight: 600; background: var(--panel); color: var(--ink); border-radius: 99px; padding: 5px 11px; white-space: nowrap; }
 
-.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--line); }
-@media (max-width: 920px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .features { grid-template-columns: minmax(0, 1fr); } }
-.feature { padding: 28px 28px 28px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
-.feature h3 { font-size: 18px; letter-spacing: -0.015em; }
-.feature p { font-size: 15.5px; color: var(--soft); }
 
 .privacy { background: var(--band); color: var(--on-band); }
 .privacy .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
@@ -275,8 +263,35 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-block: -6px; }
 footer nav a { display: inline-block; padding-block: 6px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .demo circle { transition: none !important; } }
-  </style>
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .faces circle { transition: none !important; } }
+  /* By day, a sunrise: a lilac-to-peach sky behind the top of the page with the sun rising behind the phone, a blush-white
+   page, and a soft peach glow rising from the bottom of the screen, where the night's embers glow. Day only. */
+@media (prefers-color-scheme: light) {
+  header.top { background: rgb(255 250 248 / .86); }
+  main { position: relative; overflow-x: clip; }
+  main::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: 0; right: 0; top: -69px; height: 1000px;
+    background:
+      radial-gradient(ellipse 560px 420px at calc(50% + min(300px, 26vw)) 780px, rgb(255 181 71 / .62), rgb(255 181 71 / .28) 45%, rgb(255 181 71 / 0) 100%),
+      radial-gradient(ellipse 120% 360px at 50% 1000px, rgb(255 217 184 / 1), rgb(255 217 184 / 0) 100%),
+      linear-gradient(180deg, #EFE1F4 0, #F8DFEA 34%, #FBE3E6 56%, #FFD9B8 88%, rgb(255 255 255 / 0) 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%); }
+  @media (max-width: 920px) { main::before { height: 1560px;
+    background:
+      radial-gradient(ellipse 120% 380px at 50% 1200px, rgb(255 181 71 / .6), rgb(255 181 71 / .26) 48%, rgb(255 181 71 / 0) 100%),
+      linear-gradient(180deg, #EFE1F4 0, #F8DFEA 28%, #FBE3E6 56%, #FFD9B8 84%, rgb(255 255 255 / 0) 100%); } }
+  .visual { background: transparent; border-radius: 0; }
+  .device { box-shadow: 0 40px 80px -30px rgb(35 17 58 / .45); }
+  .how { background: var(--page); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shot { background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+  .group { background: #FFFFFF; box-shadow: 0 0 0 1px var(--line); }
+  .plan.pro { background: #FFFFFF; border-color: #E9C9AE; }
+  .closing { position: relative; isolation: isolate; border-top: 0; }
+  .closing::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: 0; right: 0; bottom: 0; height: 300px;
+    background: radial-gradient(ellipse 70% 100% at 50% 100%, rgb(255 200 150 / .85), rgb(251 227 230 / .5) 55%, rgb(255 255 255 / 0) 100%); }
+  body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; z-index: -2; pointer-events: none;
+    background: linear-gradient(to top, rgb(255 190 140 / .30), rgb(255 190 140 / 0)); }
+}
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -321,24 +336,11 @@ footer a:hover { color: var(--ink); }
       </div>
 
       <div class="visual">
-        <div class="panel" aria-hidden="true"></div>
         <div class="device">
           <picture>
             <source srcset="images/app/home-dark.webp" media="(prefers-color-scheme: dark)" />
             <img src="images/app/home-light.webp" alt="OhHey’s Home screen: who you could see now, and the friends drifting a bit." width="402" height="874" fetchpriority="high" />
           </picture>
-        </div>
-        <div class="demo" aria-label="Try it: the rings round each friend">
-          <!-- The handwriting font only has these letters: see fonts/fonts.css before changing the words. -->
-          <span class="note" aria-hidden="true">↑ oh hey!</span>
-          <div class="demo-head"><b>Try the rings</b><span>Tap a face to catch up</span></div>
-          <div class="faces" id="faces"></div>
-          <p class="key"><span><i class="k-ring outer"></i>Outer: meeting up</span><span><i class="k-ring inner"></i>Inner: keeping in touch</span><a href="#rings">What the colours mean</a></p>
-          <div class="slider">
-            <label for="skip">Skip ahead</label>
-            <input id="skip" type="range" min="0" max="42" value="0" step="1" />
-            <output id="skipOut" for="skip">Today</output>
-          </div>
         </div>
       </div>
     </div>
@@ -375,41 +377,10 @@ footer a:hover { color: var(--ink); }
       </div>
     </section>
 
-    <section class="rings" id="rings">
-      <div class="wrap rings-grid">
-        <figure class="ring-art" aria-hidden="true">
-          <svg viewBox="0 0 240 240">
-            <circle cx="120" cy="120" r="104" fill="none" stroke="var(--line)" stroke-width="14"/>
-            <circle cx="120" cy="120" r="104" fill="none" stroke="var(--ok)" stroke-width="14" stroke-linecap="round" stroke-dasharray="457 654" transform="rotate(-90 120 120)"/>
-            <circle cx="120" cy="120" r="78" fill="none" stroke="var(--line)" stroke-width="14"/>
-            <circle cx="120" cy="120" r="78" fill="none" stroke="var(--soon)" stroke-width="14" stroke-linecap="round" stroke-dasharray="110 490" transform="rotate(-90 120 120)"/>
-            <clipPath id="bigface"><circle cx="120" cy="120" r="60"/></clipPath>
-            <image href="images/friends/sam.webp" x="60" y="60" width="120" height="120" clip-path="url(#bigface)" preserveAspectRatio="xMidYMid slice"/>
-          </svg>
-          <figcaption><b>Sam</b><span>Meet up in 21 days · Message in 2 days</span></figcaption>
-        </figure>
-        <div class="rings-copy">
-          <h2>Two rings round every friend.</h2>
-          <p class="lead">Each ring is a countdown. It starts full when you catch up, and empties as the days pass, until it’s time to get in touch again.</p>
-          <ul class="ring-list">
-            <li><i class="k-ring outer big"></i><div><b>The outer ring is for meeting up.</b> Full when you’ve just seen them, empty when it’s time to meet again: every month, say.</div></li>
-            <li><i class="k-ring inner big"></i><div><b>The inner ring is for keeping in touch.</b> A message, a call, a voice note. It runs on its own, shorter clock: every week, say.</div></li>
-          </ul>
-          <ul class="ring-colours">
-            <li><i style="background:var(--ok)"></i><b>Green</b> plenty of time</li>
-            <li><i style="background:var(--soon)"></i><b>Amber</b> due within a week</li>
-            <li><i style="background:var(--over)"></i><b>Orange</b> drifting, and their face starts to fade</li>
-          </ul>
-          <p class="hint">Try it in the box at the top: drag <b>Skip ahead</b> to watch the rings drain, then tap a face to log a catch-up and fill them up again.</p>
-        </div>
-      </div>
-    </section>
-
     <section class="how" id="how">
       <div class="wrap">
         <div class="sec-head">
           <div><h2>Set it up once, and it keeps an eye on who’s due.</h2></div>
-          <p>Two rings round each friend: the outer one for meeting up, the inner one for keeping in touch. They drain as time passes, and fill back up when you get in touch.</p>
         </div>
         <div class="steps">
           <div class="step">
@@ -446,16 +417,57 @@ footer a:hover { color: var(--ink); }
             <p>One friend at a time, with a message ready to send, and no streaks to keep up.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="features">
-          <div class="feature"><h3>Two rhythms</h3><p>Meet up monthly, message weekly: each friend their own pace.</p></div>
-          <div class="feature"><h3>Your messengers</h3><p>One tap to WhatsApp, iMessage, Signal, Telegram or text, with an opener ready.</p></div>
-          <div class="feature"><h3>Birthdays and plans</h3><p>Every birthday for the year, plans in your calendar, and “how did it go?” after.</p></div>
-          <div class="feature"><h3>Friends abroad</h3><p>Their time now, and the best times to call, from both your weeks.</p></div>
-          <div class="feature"><h3>Notes</h3><p>The new job, the house move: read it before you see them.</p></div>
-          <div class="feature"><h3>Widgets</h3><p>Faces and rings on your home screen, so nobody vanishes from view.</p></div>
+    <section class="rings" id="rings">
+      <div class="wrap rings-grid">
+        <div class="demo" role="group" aria-label="Try it: the rings round each friend">
+          <div class="demo-head"><b>Tap a face to catch up</b></div>
+          <div class="faces" id="faces"></div>
+          <div class="slider">
+            <label for="skip">Skip ahead</label>
+            <input id="skip" type="range" min="0" max="42" value="0" step="1" />
+            <output id="skipOut" for="skip">Today</output>
+          </div>
         </div>
-        <p class="all-features"><a href="features.html">See everything OhHey does →</a></p>
+        <div class="rings-copy">
+          <h2>Two rings round every friend.</h2>
+          <p class="lead">Each ring is a countdown. It starts full when you catch up, and empties as the days pass, until it’s time to get in touch again.</p>
+          <ul class="ring-list">
+            <li><i class="k-ring outer big"></i><div><b>The outer ring is for meeting up.</b> Full when you’ve just seen them, empty when it’s time to meet again: every month, say.</div></li>
+            <li><i class="k-ring inner big"></i><div><b>The inner ring is for keeping in touch.</b> A message, a call, a voice note. It runs on its own, shorter clock: every week, say.</div></li>
+          </ul>
+          <ul class="ring-colours">
+            <li><i style="background:var(--ok)"></i><b>Green</b> plenty of time</li>
+            <li><i style="background:var(--soon)"></i><b>Amber</b> due within a week</li>
+            <li><i style="background:var(--over)"></i><b>Orange</b> drifting, and their face starts to fade</li>
+          </ul>
+          <p class="hint">Drag <b>Skip ahead</b> to watch the rings drain, then tap a face to log a catch-up and fill them up again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" id="more">
+      <div class="wrap more-grid">
+        <div class="frame">
+          <picture>
+            <source srcset="images/app/plans-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img src="images/app/plans-light.webp" alt="Plans: coming up this month and next, with who you’re still waiting to hear back from." width="402" height="874" loading="lazy" />
+          </picture>
+        </div>
+        <div>
+          <h2>Everything in one place.</h2>
+          <div class="features">
+            <div class="feature"><h3>Two rhythms</h3><p>Meet up monthly, message weekly: each friend their own pace.</p></div>
+            <div class="feature"><h3>Your messengers</h3><p>One tap to WhatsApp, iMessage, Signal, Telegram or text, with an opener ready.</p></div>
+            <div class="feature"><h3>Birthdays and plans</h3><p>Every birthday for the year, plans in your calendar, and “how did it go?” after.</p></div>
+            <div class="feature"><h3>Friends abroad</h3><p>Their time now, and the best times to call, from both your weeks.</p></div>
+            <div class="feature"><h3>Notes</h3><p>The new job, the house move: read it before you see them.</p></div>
+            <div class="feature"><h3>Widgets</h3><p>Faces and rings on your home screen, so nobody vanishes from view.</p></div>
+          </div>
+          <p class="all-features"><a href="features.html">See everything OhHey does →</a></p>
+        </div>
       </div>
     </section>
 
