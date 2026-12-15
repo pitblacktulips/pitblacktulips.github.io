@@ -190,9 +190,10 @@ section { padding-block: 112px; }
   background: linear-gradient(180deg, #EDE7FB 0%, #FBE3E6 55%, #FFD9B8 100%); }
 .lock .day { font-size: 15px; font-weight: 600; color: var(--ink); opacity: .8; }
 .lock .time { font-size: 68px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; color: var(--ink); }
-.lock .ping { margin-top: 34px; max-width: none; grid-template-columns: 34px minmax(0, 1fr); padding: 12px; }
+.lock .ping { margin-top: 34px; max-width: none; grid-template-columns: 34px minmax(0, 1fr) 40px; padding: 12px; }
 .lock .ping .ic { width: 34px; height: 34px; }
-.lock .ping .acts { grid-column: 2; }
+.lock .ping .pic { width: 40px; height: 40px; }
+.lock .ping .acts { grid-column: 2 / span 2; }
 .lock .bar { position: absolute; bottom: 9px; left: 50%; width: 36%; height: 5px; margin-left: -18%; border-radius: 5px; background: var(--ink); opacity: .35; }
 @media (prefers-color-scheme: dark) {
   .lock { background: #232736; }
@@ -214,7 +215,7 @@ section { padding-block: 112px; }
 .step p { color: var(--soft); font-size: 16px; }
 .ping { width: 100%; max-width: 340px; background: color-mix(in srgb, var(--card) 94%, transparent); border-radius: 20px; padding: 14px; display: grid; grid-template-columns: 38px minmax(0, 1fr) 44px; gap: 3px 12px; box-shadow: 0 24px 40px -26px rgb(var(--shadow) / .55), 0 0 0 1px var(--line); }
 .ping .ic { grid-row: span 2; width: 38px; height: 38px; border-radius: 9px; }
-.ping .pic { grid-column: 3; grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 8px; align-self: center; }
+.ping .pic { grid-column: 3; grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 8px; align-self: center; object-fit: cover; }
 .ping b { font-size: 14px; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
 .ping b small { font-weight: 500; color: var(--soft); font-size: 12px; }
 .ping p { color: var(--soft); font-size: 13.5px; line-height: 1.4; }
@@ -357,14 +358,15 @@ footer a:hover { color: var(--ink); }
           <p>There’s nothing to scroll, nothing to like and nothing to keep up. The icon never shows a red number. On most days you’ll hear from OhHey once at most: one nudge, about one friend, and only when they’re due.</p>
           <p class="fine">Birthdays, plan check-ins and a weekly round-up come now and then, and you can switch off each one.</p>
         </div>
-        <div class="lock" role="img" aria-label="A phone’s lock screen at 9:00 with a single notification: Oh hey, Priya’s due a catch-up.">
+        <div class="lock" role="img" aria-label="A phone’s lock screen at 9:00 with a single notification: Oh hey, Ellie’s due a catch-up. Last time: her birthday drinks.">
           <div class="screen">
             <div class="day">Tuesday</div>
             <div class="time">9:00</div>
             <div class="ping">
               <img class="ic" src="images/app/icon-180.png" alt="" width="34" height="34" />
-              <b>Oh hey, Priya’s due a catch-up <small>now</small></b>
-              <p>Due this week. Last time: back from Lisbon.</p>
+              <b>Oh hey, Ellie’s due a catch-up <small>now</small></b>
+              <p>Due this week. Last time: her birthday drinks.</p>
+              <img class="pic" src="images/friends/ellie.webp" alt="" width="40" height="40" loading="lazy" />
               <div class="acts"><span>Message</span><span>Met up</span></div>
             </div>
             <div class="bar"></div>
@@ -381,8 +383,8 @@ footer a:hover { color: var(--ink); }
             <circle cx="120" cy="120" r="104" fill="none" stroke="var(--ok)" stroke-width="14" stroke-linecap="round" stroke-dasharray="457 654" transform="rotate(-90 120 120)"/>
             <circle cx="120" cy="120" r="78" fill="none" stroke="var(--line)" stroke-width="14"/>
             <circle cx="120" cy="120" r="78" fill="none" stroke="var(--soon)" stroke-width="14" stroke-linecap="round" stroke-dasharray="110 490" transform="rotate(-90 120 120)"/>
-            <circle cx="120" cy="120" r="56" fill="var(--av1-bg)"/>
-            <text x="120" y="135" text-anchor="middle" font-size="42" font-weight="700" fill="var(--av1-fg)" font-family="Hanken Grotesk, -apple-system, Segoe UI, Arial, sans-serif">SJ</text>
+            <clipPath id="bigface"><circle cx="120" cy="120" r="60"/></clipPath>
+            <image href="images/friends/sam.webp" x="60" y="60" width="120" height="120" clip-path="url(#bigface)" preserveAspectRatio="xMidYMid slice"/>
           </svg>
           <figcaption><b>Sam</b><span>Meet up in 21 days · Message in 2 days</span></figcaption>
         </figure>
@@ -436,7 +438,7 @@ footer a:hover { color: var(--ink); }
                 <img class="ic" src="images/app/icon-180.png" alt="" width="38" height="38" />
                 <b>Oh hey, Sam’s due a catch-up <small>9:00</small></b>
                 <p>Due 3 weeks ago. Last time: new job at the studio.</p>
-                <svg class="pic" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#FFE4D9"/><path d="M5 44c1-9 8-14 17-14s16 5 17 14z" fill="#DD7A4E"/><rect x="18" y="24" width="8" height="8" rx="3" fill="#C98E6B"/><ellipse cx="22" cy="18" rx="8" ry="9" fill="#D9A07E"/><path d="M13 18c-1-8 5-12 10-12 6 0 10 4 9 11-2-4-5-6-9-6-4 0-7 3-10 7z" fill="#23113A"/></svg>
+                <img class="pic" src="images/friends/sam.webp" alt="" width="44" height="44" loading="lazy" />
                 <div class="acts"><span>Message</span><span>Met up</span><span>Snooze a week</span></div>
               </div>
             </div>
@@ -513,10 +515,10 @@ footer a:hover { color: var(--ink); }
     // The rings demo: four friends, each with a meet-up and a keep-in-touch rhythm. The slider moves time forward;
     // tapping someone logs a catch-up, and both rings fill back up.
     const FRIENDS = [
-      { name: 'Sam', ini: 'SJ', meet: 30, touch: 7, seen: 9, touched: 2, tint: 'var(--av1-bg)', fg: 'var(--av1-fg)' },
-      { name: 'Priya', ini: 'PP', meet: 14, touch: 7, seen: 5, touched: 1, tint: 'var(--av2-bg)', fg: 'var(--av2-fg)' },
-      { name: 'Jo', ini: 'JK', meet: 21, touch: 10, seen: 23, touched: 8, tint: 'var(--av3-bg)', fg: 'var(--av3-fg)' },
-      { name: 'Rob', ini: 'RH', meet: 60, touch: 30, seen: 4, touched: 4, tint: 'var(--av4-bg)', fg: 'var(--av4-fg)' },
+      { name: 'Sam', pic: 'images/friends/sam.webp', meet: 30, touch: 7, seen: 9, touched: 2 },
+      { name: 'Priya', pic: 'images/friends/priya.webp', meet: 14, touch: 7, seen: 5, touched: 1 },
+      { name: 'Jo', pic: 'images/friends/jo.webp', meet: 21, touch: 10, seen: 23, touched: 8 },
+      { name: 'Rob', pic: 'images/friends/rob.webp', meet: 60, touch: 30, seen: 4, touched: 4 },
     ];
     // The ring colours are the page's own (they change at night), so they are read from the style each time.
     const COLORS = { ok: 'var(--ok)', soon: 'var(--soon)', over: 'var(--over)' };
@@ -544,8 +546,8 @@ footer a:hover { color: var(--ink); }
         const fade = Math.min(0.55, Math.max(0, (worst - 0.8) * 1.4));
         return `<button class="f" type="button" data-i="${i}" aria-label="${f.name}. ${say(meet, 'Meet up')}. ${say(touch, 'In touch')}. Tap to log a catch-up.">` +
           `<svg viewBox="0 0 64 64" aria-hidden="true">${arc(28, meet, 4)}${arc(21, touch, 4)}` +
-          `<circle cx="32" cy="32" r="15" fill="${f.tint}" opacity="${1 - fade}"/>` +
-          `<text x="32" y="36.5" text-anchor="middle" font-size="12" font-weight="700" fill="${f.fg}" font-family="Hanken Grotesk, -apple-system, Segoe UI, Arial, sans-serif" opacity="${1 - fade * 0.6}">${f.ini}</text></svg>` +
+          `<clipPath id="face${i}"><circle cx="32" cy="32" r="16"/></clipPath>` +
+          `<image href="${f.pic}" x="16" y="16" width="32" height="32" clip-path="url(#face${i})" preserveAspectRatio="xMidYMid slice" opacity="${1 - fade}"/></svg>` +
           `<b>${f.name}</b><small>${say(meet, 'Meet')}<br>${say(touch, 'Talk')}</small></button>`;
       }).join('');
     }
