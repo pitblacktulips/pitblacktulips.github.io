@@ -176,6 +176,28 @@ section { padding-block: 112px; }
 .statement h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.14; letter-spacing: -0.03em; margin: 0 auto; max-width: 16ch; font-weight: 700; }
 .statement p { margin: 24px auto 0; max-width: 52ch; font-size: 19px; color: var(--soft); }
 
+/* Calm: OhHey takes as little of your day as it can. A quiet lock screen with one nudge, not a list of "no"s
+   (style guide 14: one list of "no" per page at most, and show the real app rather than feature boxes). */
+.calm { border-top: 1px solid var(--line); }
+.calm .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 64px; align-items: center; }
+@media (max-width: 860px) { .calm .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+.calm h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.16; letter-spacing: -0.03em; font-weight: 700; }
+.calm .copy p { margin-top: 20px; font-size: 18px; color: var(--soft); max-width: 46ch; }
+.calm .copy p.big { font-size: 20px; color: var(--ink); }
+.calm .copy p.fine { font-size: 15px; }
+.lock { justify-self: center; width: min(300px, 100%); aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 10px; background: var(--bezel); box-shadow: 0 40px 60px -40px rgb(var(--shadow) / .6); }
+.lock .screen { height: 100%; border-radius: 35px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; padding: 56px 14px 0;
+  background: linear-gradient(180deg, #EDE7FB 0%, #FBE3E6 55%, #FFD9B8 100%); }
+.lock .day { font-size: 15px; font-weight: 600; color: var(--ink); opacity: .8; }
+.lock .time { font-size: 68px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; color: var(--ink); }
+.lock .ping { margin-top: 34px; max-width: none; grid-template-columns: 34px minmax(0, 1fr); padding: 12px; }
+.lock .ping .ic { width: 34px; height: 34px; }
+.lock .ping .acts { grid-column: 2; }
+.lock .bar { position: absolute; bottom: 9px; left: 50%; width: 36%; height: 5px; margin-left: -18%; border-radius: 5px; background: var(--ink); opacity: .35; }
+@media (prefers-color-scheme: dark) {
+  .lock { background: #232736; }
+  .lock .screen { background: radial-gradient(120% 60% at 50% 105%, rgb(229 138 88 / .32), rgb(229 138 88 / 0) 70%), #12141C; }
+}
 .how { border-top: 1px solid var(--line); }
 .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
 @media (max-width: 780px) { .sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
@@ -248,8 +270,7 @@ details p { padding: 0 0 22px; color: var(--soft); max-width: 58ch; }
 .mail { font-weight: 600; color: var(--ink); user-select: all; }
 footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; }
-footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-block: -6px; }
-footer nav a { display: inline-block; padding-block: 6px; }
+footer nav { display: flex; gap: 22px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .demo circle { transition: none !important; } }
@@ -302,7 +323,7 @@ footer a:hover { color: var(--ink); }
         <div class="device">
           <picture>
             <source srcset="images/app/home-dark.webp" media="(prefers-color-scheme: dark)" />
-            <img src="images/app/home-light.webp" alt="OhHey’s Home screen: who you could see now, and the friends drifting a bit." width="402" height="874" fetchpriority="high" />
+            <img src="images/app/home-light.webp" alt="OhHey’s Home screen: who’s free right now, and the friends drifting a bit." width="402" height="874" fetchpriority="high" />
           </picture>
         </div>
         <div class="demo" aria-label="Try it: the rings round each friend">
@@ -324,6 +345,30 @@ footer a:hover { color: var(--ink); }
       <div class="wrap">
         <h2>It’s not that you <span style="color:var(--accent)">don’t care.</span></h2>
         <p>Weeks turn into months, and then it feels awkward to get in touch. It happens to anyone with a busy life, and especially to <a href="adhd.html">people with ADHD</a>. OhHey does the remembering, so you can do the caring.</p>
+      </div>
+    </section>
+
+    <section class="calm" id="calm">
+      <div class="wrap">
+        <div class="copy">
+          <h2>Built to be <span style="color:var(--accent)">put down.</span></h2>
+          <p class="big">Most apps want more of your time. OhHey wants as little as it can, so the time goes to your friends instead of your phone.</p>
+          <p>There’s nothing to scroll, nothing to like and nothing to keep up. The icon never shows a red number. On most days you’ll hear from OhHey once at most: one nudge, about one friend, and only when they’re due.</p>
+          <p class="fine">Birthdays, plan check-ins and a weekly round-up come now and then, and you can switch off each one.</p>
+        </div>
+        <div class="lock" role="img" aria-label="A phone’s lock screen at 9:00 with a single notification: Oh hey, Priya’s due a catch-up.">
+          <div class="screen">
+            <div class="day">Tuesday</div>
+            <div class="time">9:00</div>
+            <div class="ping">
+              <img class="ic" src="images/app/icon-180.png" alt="" width="34" height="34" />
+              <b>Oh hey, Priya’s due a catch-up <small>now</small></b>
+              <p>Due this week. Last time: back from Lisbon.</p>
+              <div class="acts"><span>Message</span><span>Met up</span></div>
+            </div>
+            <div class="bar"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -378,7 +423,7 @@ footer a:hover { color: var(--ink); }
             <div class="frame">
               <picture>
                 <source srcset="images/app/free-dark.webp" media="(prefers-color-scheme: dark)" />
-                <img src="images/app/free-light.webp" alt="Who could I see?: friends nearby who are up for it at short notice and due a catch-up." width="402" height="874" loading="lazy" />
+                <img src="images/app/free-light.webp" alt="Who’s around: friends nearby who are up for it at short notice and due a catch-up." width="402" height="874" loading="lazy" />
               </picture>
             </div>
             <h3>See who’s due, and who’s free</h3>
