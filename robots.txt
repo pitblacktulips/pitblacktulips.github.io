@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pitblacktulips.github.io/sitemap.xml
+Sitemap: https://sayohhey.com/sitemap.xml
