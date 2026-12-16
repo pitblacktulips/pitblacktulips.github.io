@@ -377,6 +377,11 @@ footer a {
 footer a:hover {
   color: var(--ink);
 }
+footer a.maker {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
 
 /* A name-and-one-line list (the ADHD page) */
 .feat {
