@@ -1,577 +1,1640 @@
 <!doctype html>
 <html lang="en-GB">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>OhHey: an app to keep in touch with close friends</title>
-  <meta name="description" content="OhHey is a private iPhone and Android app that reminds you to keep in touch with close friends: who you haven’t seen, who’s free, and every birthday." />
-  <link rel="canonical" href="https://pitblacktulips.github.io/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="OhHey" />
-  <meta property="og:url" content="https://pitblacktulips.github.io/" />
-  <meta property="og:title" content="OhHey: an app to keep in touch with close friends" />
-  <meta property="og:description" content="Turn “we should catch up” into plans. Who you haven’t seen in a while, who’s around when you’re free, and every birthday. Private, on your phone." />
-  <meta property="og:image" content="https://pitblacktulips.github.io/images/og.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="OhHey: turn “we should catch up” into plans. The app’s Home screen on a phone." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#EFE1F4" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#12141C" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" type="image/png" sizes="32x32" href="images/app/icon-32.png?v=5" />
-  <link rel="icon" type="image/png" sizes="192x192" href="images/app/icon-192.png?v=5" />
-  <link rel="apple-touch-icon" href="images/app/icon-180.png?v=5" />
-  <link rel="preload" href="fonts/hanken-grotesk-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/hanken-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="fonts/fonts.css" />
-  <style>
-/* Layout: the homepage, in the app's own look. A calm structure: by day a sunrise sky at the top over a
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OhHey: an app to keep in touch with close friends</title>
+    <meta
+      name="description"
+      content="OhHey is a private iPhone and Android app that reminds you to keep in touch with close friends: who you haven’t seen, who’s free, and every birthday." />
+    <link rel="canonical" href="https://pitblacktulips.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OhHey" />
+    <meta property="og:url" content="https://pitblacktulips.github.io/" />
+    <meta property="og:title" content="OhHey: an app to keep in touch with close friends" />
+    <meta
+      property="og:description"
+      content="Turn “we should catch up” into plans. Who you haven’t seen in a while, who’s around when you’re free, and every birthday. Private, on your phone." />
+    <meta property="og:image" content="https://pitblacktulips.github.io/images/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="OhHey: turn “we should catch up” into plans. The app’s Home screen on a phone." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#EFE1F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12141C" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/app/icon-32.png?v=5" />
+    <link rel="icon" type="image/png" sizes="192x192" href="images/app/icon-192.png?v=5" />
+    <link rel="apple-touch-icon" href="images/app/icon-180.png?v=5" />
+    <link rel="preload" href="fonts/hanken-grotesk-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/hanken-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      /* Layout: the homepage, in the app's own look. The colours, header, buttons, closing block and footer are shared with the
+   other pages in site.css (loaded first); only what is the homepage's own is here. A calm structure: by day a sunrise sky at the top over a
    blush-white page with white cards, deep purple type, tangerine buttons with deep purple words on them (never white), burnt
    orange for a few highlighted words, links and fine detail, and a deep purple privacy band. By night navy-black with
    lifted cards, warm off-white type, a glowing orange, and a faint warm glow rising from the bottom of the screen.
    Lettering is Hanken Grotesk, the app's title font. The colours are the app's (src/constants/theme.ts). */
-:root {
-  --page: #FFFAF8;       /* the page: blush white */
-  --card: #FFFFFF;       /* cards */
-  --panel: #FBF3F2;      /* sunken panels: the faintest blush */
-  --line: #EFE3E2;       /* hairlines and borders */
-  --ink: #23113A;        /* headings and body text: deep purple */
-  --soft: #62527A;       /* secondary text */
-  --accent: #9F4210;     /* links, highlighted words, focus ring, fine detail: burnt orange */
-  --fill: #DD7A4E;       /* buttons: toasted tangerine */
-  --on-fill: #23113A;    /* words on a button: deep purple, not white */
-  --band: #23113A;       /* the privacy band */
-  --on-band: #FAF8F5;
-  --on-band-soft: #D8CFE6;
-  --on-band-hl: #EFA06F;
-  --bezel: #23113A;      /* the phone frame round the screenshot */
-  --shadow: 35 17 58;    /* the colour of soft shadows, as r g b */
-  /* Rings and status: up to date, due this week, drifting (never red) */
-  --ok: #21BD68; --soon: #DD9800; --over: #D0591D;
-  /* Initials circles: [background, initials] as in the app */
-  --av1-bg: #E3F0EF; --av1-fg: #236B69; --av2-bg: #EEE8F6; --av2-fg: #6B43A0; --av3-bg: #E9EAEE; --av3-fg: #4F5462; --av4-bg: #EEEEDD; --av4-fg: #5E5E22;
-  --sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #12141C; --card: #1C1F2B; --panel: #232736; --line: #272B3A;
-    --ink: #F2EEE8; --soft: #A9AEC0; --accent: #EFA06F; --fill: #E58A58; --on-fill: #12141C;
-    --band: #1C1F2B; --on-band: #F2EEE8; --on-band-soft: #A9AEC0; --on-band-hl: #EFA06F;
-    --bezel: #232736; --shadow: 0 0 0;
-    --ok: #9ADBA0; --soon: #F7CB45; --over: #DA8D50;
-    --av1-bg: #18302F; --av1-fg: #8FD0CB; --av2-bg: #2A2238; --av2-fg: #BCA3E6; --av3-bg: #262830; --av3-fg: #B9BECB; --av4-bg: #2C2C18; --av4-fg: #C9C98A;
-    color-scheme: dark;
-  }
-  /* The night glow: a faint warm orange rising from the bottom of the screen, fixed behind everything. */
-  body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; z-index: -1; pointer-events: none;
-    background: linear-gradient(to top, rgba(229, 138, 88, .18), rgba(229, 138, 88, 0)); }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-img { max-width: 100%; display: block; }
-.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { margin: 0; color: var(--ink); text-wrap: balance; font-weight: 700; letter-spacing: -0.025em; }
-p { margin: 0; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+      :root {
+        --band: #23113a; /* the privacy band */
+        --on-band: #faf8f5;
+        --on-band-soft: #d8cfe6;
+        --on-band-hl: #efa06f;
+        --bezel: #23113a; /* the phone frame round the screenshot */
+        --plan-edge: #e9c9ae; /* the outline round the Premium plan, by day only */
+        /* Rings and status: up to date, due this week, drifting (never red) */
+        --ok: #21bd68;
+        --soon: #dd9800;
+        --over: #d0591d;
+        /* Initials circles: [background, initials] as in the app */
+        --av1-bg: #e3f0ef;
+        --av1-fg: #236b69;
+        --av2-bg: #eee8f6;
+        --av2-fg: #6b43a0;
+        --av3-bg: #e9eaee;
+        --av3-fg: #4f5462;
+        --av4-bg: #eeeedd;
+        --av4-fg: #5e5e22;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --band: #1c1f2b;
+          --on-band: #f2eee8;
+          --on-band-soft: #a9aec0;
+          --on-band-hl: #efa06f;
+          --bezel: #232736;
+          --ok: #9adba0;
+          --soon: #f7cb45;
+          --over: #da8d50;
+          --av1-bg: #18302f;
+          --av1-fg: #8fd0cb;
+          --av2-bg: #2a2238;
+          --av2-fg: #bca3e6;
+          --av3-bg: #262830;
+          --av3-fg: #b9becb;
+          --av4-bg: #2c2c18;
+          --av4-fg: #c9c98a;
+        }
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        color: var(--ink);
+        text-wrap: balance;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+      p {
+        margin: 0;
+      }
 
-/* Nav */
-header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; }
-.nav { display: flex; align-items: center; gap: 12px; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.04em; color: var(--ink); text-decoration: none; }
-.brand .name { display: flex; align-items: baseline; gap: 0 12px; flex-wrap: wrap; }
-.brand .tagline { white-space: nowrap; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--soft); }
-@media (max-width: 600px) { .brand .name { flex-direction: column; gap: 0; line-height: 1.25; } .brand .tagline { font-size: 12.5px; } }
-@media (max-width: 350px) { .brand { gap: 8px; } .brand .tagline { font-size: 11.5px; } .nav .btn.small { padding: 0 12px; font-size: 13px; white-space: nowrap; } }
-.nav ul { list-style: none; display: flex; gap: 30px; margin: 0 0 0 auto; padding: 0; font-size: 15px; color: var(--soft); }
-.nav ul a { text-decoration: none; }
-.nav ul a:hover { color: var(--ink); }
-@media (max-width: 780px) { .nav ul { display: none; } }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: -0.01em; transition: transform .15s ease; }
-.btn:hover { transform: translateY(-1px); }
-.btn.small { min-height: 44px; padding: 0 18px; font-size: 14.5px; }
-.nav .btn { margin-left: 18px; }
-@media (max-width: 780px) { .nav .btn { margin-left: auto; } }
-.textlink { font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+      /* Nav */
+      header.top {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: color-mix(in srgb, var(--page) 88%, transparent);
+        backdrop-filter: saturate(1.4) blur(12px);
+        -webkit-backdrop-filter: saturate(1.4) blur(12px);
+        border-bottom: 1px solid transparent;
+      }
+      @media (max-width: 350px) {
+        .nav .btn.small {
+          padding: 0 12px;
+          font-size: 13px;
+          white-space: nowrap;
+        }
+      }
+      @media (max-width: 780px) {
+        .nav nav {
+          display: none;
+        }
+      }
+      .btn.small {
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 14.5px;
+      }
+      .nav .btn {
+        margin-left: 18px;
+      }
+      @media (max-width: 780px) {
+        .nav .btn {
+          margin-left: auto;
+        }
+      }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; padding-block: 64px 24px; }
-@media (max-width: 920px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 40px 72px; } }
-.hero h1 { font-size: clamp(40px, 5.4vw, 66px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; }
-.hero h1 .soft { color: var(--accent); }
-.hero .lead { margin-top: 24px; font-size: 20px; line-height: 1.55; color: var(--soft); max-width: 33ch; }
-.hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
-.hero .cta small { font-size: 14px; color: var(--soft); }
-.facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 40px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 14.5px; color: var(--soft); }
-.facts b { color: var(--ink); font-weight: 600; }
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 56px;
+        align-items: center;
+        padding-block: 64px 24px;
+      }
+      @media (max-width: 920px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 48px;
+          padding-block: 40px 72px;
+        }
+      }
+      .hero h1 {
+        font-size: clamp(40px, 5.4vw, 66px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+      .hero h1 .soft {
+        color: var(--accent);
+      }
+      .hero .lead {
+        margin-top: 24px;
+        font-size: 20px;
+        line-height: 1.55;
+        color: var(--soft);
+        max-width: 33ch;
+      }
+      .hero .cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 24px;
+        margin-top: 32px;
+      }
+      .hero .cta small {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 26px;
+        margin: 40px 0 0;
+        padding: 22px 0 0;
+        border-top: 1px solid var(--line);
+        list-style: none;
+        font-size: 14.5px;
+        color: var(--soft);
+      }
+      .facts b {
+        color: var(--ink);
+        font-weight: 600;
+      }
 
-/* Hero visual: a real screen on a soft panel, nothing laid over it */
-.visual { background: var(--panel); border-radius: 44px; padding: 48px 24px 0; display: flex; justify-content: center; overflow: hidden; align-self: stretch; }
-@media (max-width: 920px) { .visual { align-self: auto; max-height: 520px; padding-top: 36px; } }
-@media (min-width: 921px) { .visual { padding-top: 56px; } }
-.device { width: min(330px, 80%); border-radius: 42px 42px 0 0; padding: 9px 9px 0; background: var(--bezel); box-shadow: 0 40px 70px -40px rgb(var(--shadow) / .55); align-self: flex-start; }
-.device picture { display: block; width: 100%; }
-.device img { border-radius: 34px 34px 0 0; aspect-ratio: 402 / 874; object-fit: cover; object-position: top; width: 100%; height: auto; }
+      /* Hero visual: a real screen on a soft panel, nothing laid over it */
+      /* No panel behind the phone, by day or by night: it sits straight on the page. */
+      .visual {
+        padding: 48px 24px 0;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+        align-self: stretch;
+      }
+      @media (max-width: 920px) {
+        .visual {
+          align-self: auto;
+          max-height: 520px;
+          padding-top: 36px;
+        }
+      }
+      @media (min-width: 921px) {
+        .visual {
+          padding-top: 56px;
+        }
+      }
+      .device {
+        width: min(330px, 80%);
+        border-radius: 42px 42px 0 0;
+        padding: 9px 9px 0;
+        background: var(--bezel);
+        box-shadow: 0 40px 70px -40px rgb(var(--shadow) / 0.55);
+        align-self: flex-start;
+      }
+      .device picture {
+        display: block;
+        width: 100%;
+      }
+      .device img {
+        border-radius: 34px 34px 0 0;
+        aspect-ratio: 402 / 874;
+        object-fit: cover;
+        object-position: top;
+        width: 100%;
+        height: auto;
+      }
 
-/* The rings section: the demo (tap a face, skip ahead) beside what the rings mean */
-.demo { background: var(--card); border-radius: 28px; padding: 24px 22px 18px; box-shadow: 0 30px 60px -36px rgb(var(--shadow) / .4), 0 0 0 1px var(--line); }
-.demo-head b { font-size: 18px; color: var(--ink); }
-.faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 16px; }
-.f { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; background: none; border: 0; padding: 8px 0; border-radius: 16px; font: inherit; color: inherit; cursor: pointer; }
-.f:hover { background: var(--panel); }
-.f svg { width: 100%; max-width: 76px; height: auto; }
-.f b { font-size: 14px; font-weight: 600; color: var(--ink); }
-.f small { font-size: 12px; color: var(--soft); line-height: 1.3; text-align: center; min-height: 32px; font-variant-numeric: tabular-nums; }
-.slider { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
-.slider label { font-weight: 600; color: var(--ink); }
-.slider input { accent-color: var(--accent); width: 100%; }
-.slider output { text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
-.k-ring { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 99px; border: 2.5px solid var(--ok); }
-.k-ring.inner { width: 10px; height: 10px; margin: 2px; border-width: 2.5px; }
-.k-ring.big { width: 26px; height: 26px; border-width: 4px; margin-top: 2px; }
-.k-ring.inner.big { width: 18px; height: 18px; margin: 6px 4px 0; }
+      /* The rings section: the demo (tap a face, skip ahead) beside what the rings mean */
+      .demo {
+        background: var(--card);
+        border-radius: 28px;
+        padding: 24px 22px 18px;
+        box-shadow:
+          0 30px 60px -36px rgb(var(--shadow) / 0.4),
+          0 0 0 1px var(--line);
+      }
+      .demo-head b {
+        font-size: 18px;
+        color: var(--ink);
+      }
+      .faces {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        margin-top: 16px;
+      }
+      .f {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        background: none;
+        border: 0;
+        padding: 8px 0;
+        border-radius: 16px;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .f:hover {
+        background: var(--panel);
+      }
+      .f svg {
+        width: 100%;
+        max-width: 76px;
+        height: auto;
+      }
+      .f circle {
+        transition:
+          stroke-dasharray 0.5s ease,
+          stroke 0.5s ease,
+          stroke-opacity 0.5s ease;
+      }
+      .f image {
+        transition: opacity 0.5s ease;
+      }
+      .f b {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .f small {
+        font-size: 12px;
+        color: var(--soft);
+        line-height: 1.3;
+        text-align: center;
+        min-height: 32px;
+        font-variant-numeric: tabular-nums;
+      }
+      .slider {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .slider label {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      /* The slider is drawn by hand so it can be a finger-sized target: the input is 44px tall, the thumb 24px, and the
+   visible line stays thin. */
+      .slider input {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .slider input::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 99px;
+        background: var(--line);
+      }
+      .slider input::-moz-range-track {
+        height: 6px;
+        border-radius: 99px;
+        background: var(--line);
+      }
+      .slider input::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        margin-top: -9px;
+        border-radius: 50%;
+        border: 3px solid var(--card);
+        background: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      .slider input::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 3px solid var(--card);
+        background: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+        box-sizing: content-box;
+      }
+      .slider output {
+        text-align: right;
+        color: var(--soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .k-ring {
+        display: inline-block;
+        flex: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 99px;
+        border: 2.5px solid var(--ok);
+      }
+      .k-ring.inner {
+        width: 10px;
+        height: 10px;
+        margin: 2px;
+        border-width: 2.5px;
+      }
+      .k-ring.big {
+        width: 26px;
+        height: 26px;
+        border-width: 4px;
+        margin-top: 2px;
+      }
+      .k-ring.inner.big {
+        width: 18px;
+        height: 18px;
+        margin: 6px 4px 0;
+      }
 
-.rings-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: center; }
-@media (max-width: 920px) { .rings-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } .rings-copy { order: -1; } }
-.rings-copy h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.16; }
-.rings-copy .lead { margin-top: 16px; color: var(--soft); font-size: 18px; max-width: 48ch; }
-.ring-list { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 16px; }
-.ring-list li { display: flex; gap: 14px; align-items: flex-start; }
-.ring-list b { color: var(--ink); }
-.ring-colours { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; color: var(--soft); }
-.ring-colours li { display: inline-flex; align-items: center; gap: 8px; }
-.ring-colours i { width: 12px; height: 12px; border-radius: 99px; }
-.ring-colours b { color: var(--ink); font-weight: 600; }
-.rings-copy .hint { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
-.rings-copy .hint b { color: var(--ink); }
+      .rings-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+        gap: 72px;
+        align-items: center;
+      }
+      @media (max-width: 920px) {
+        .rings-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 40px;
+        }
+        .rings-copy {
+          order: -1;
+        }
+      }
+      .rings-copy h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.16;
+      }
+      .rings-copy .lead {
+        margin-top: 16px;
+        color: var(--soft);
+        font-size: 18px;
+        max-width: 48ch;
+      }
+      .ring-list {
+        list-style: none;
+        padding: 0;
+        margin: 28px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .ring-list li {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .ring-list b {
+        color: var(--ink);
+      }
+      .ring-colours {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .ring-colours li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ring-colours i {
+        width: 12px;
+        height: 12px;
+        border-radius: 99px;
+      }
+      .ring-colours b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .rings-copy .hint {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .rings-copy .hint b {
+        color: var(--ink);
+      }
 
-/* Everything in one place: a picture beside the list */
-.more-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
-@media (max-width: 920px) { .more-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
-.more-grid .frame { aspect-ratio: 1 / 1.05; }
-.more-grid h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.16; }
-.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 28px; border-top: 1px solid var(--line); }
-@media (max-width: 560px) { .features { grid-template-columns: minmax(0, 1fr); } }
-.feature { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
-.feature h3 { font-size: 18px; letter-spacing: -0.015em; }
-.feature p { font-size: 15.5px; color: var(--soft); }
-.all-features { margin-top: 24px; }
-.all-features a { color: var(--accent); font-weight: 600; text-decoration: none; }
-.all-features a:hover { text-decoration: underline; }
+      /* Everything in one place: a picture beside the list */
+      .more-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 72px;
+        align-items: center;
+      }
+      @media (max-width: 920px) {
+        .more-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 40px;
+        }
+      }
+      .more-grid .frame {
+        aspect-ratio: 1 / 1.05;
+      }
+      .more-grid h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.16;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 32px;
+        margin-top: 28px;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 560px) {
+        .features {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .feature {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .feature h3 {
+        font-size: 18px;
+        letter-spacing: -0.015em;
+      }
+      .feature p {
+        font-size: 15.5px;
+        color: var(--soft);
+      }
+      .all-features {
+        margin-top: 24px;
+      }
+      .all-features a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .all-features a:hover {
+        text-decoration: underline;
+      }
 
-/* Sections */
-section[id] { scroll-margin-top: 72px; }
-section { padding-block: 112px; }
-@media (max-width: 780px) { section { padding-block: 72px; } }
-.statement { text-align: center; padding-top: 72px; }
-.statement h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.14; letter-spacing: -0.03em; margin: 0 auto; max-width: 16ch; font-weight: 700; }
-.statement p { margin: 24px auto 0; max-width: 52ch; font-size: 19px; color: var(--soft); }
+      /* Sections */
+      section {
+        padding-block: 112px;
+      }
+      @media (max-width: 780px) {
+        section {
+          padding-block: 72px;
+        }
+      }
+      .statement {
+        text-align: center;
+        padding-top: 72px;
+      }
+      .statement h2 {
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 1.14;
+        letter-spacing: -0.03em;
+        margin: 0 auto;
+        max-width: 16ch;
+        font-weight: 700;
+      }
+      .statement p {
+        margin: 24px auto 0;
+        max-width: 52ch;
+        font-size: 19px;
+        color: var(--soft);
+      }
 
-/* Calm: OhHey takes as little of your day as it can. A quiet lock screen with one nudge, not a list of "no"s
+      /* Calm: OhHey takes as little of your day as it can. A quiet lock screen with one nudge, not a list of "no"s
    (style guide 14: one list of "no" per page at most, and show the real app rather than feature boxes). */
-.calm { border-top: 1px solid var(--line); }
-.calm .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 64px; align-items: center; }
-@media (max-width: 860px) { .calm .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
-.calm h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.16; letter-spacing: -0.03em; font-weight: 700; }
-.calm .copy p { margin-top: 20px; font-size: 18px; color: var(--soft); max-width: 46ch; }
-.calm .copy p.big { font-size: 20px; color: var(--ink); }
-.calm .copy p.fine { font-size: 15px; }
-.lock { justify-self: center; width: min(300px, 100%); aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 10px; background: var(--bezel); box-shadow: 0 40px 60px -40px rgb(var(--shadow) / .6); }
-.lock .screen { height: 100%; border-radius: 35px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; padding: 56px 14px 0;
-  background: linear-gradient(180deg, #EDE7FB 0%, #FBE3E6 55%, #FFD9B8 100%); }
-.lock .day { font-size: 15px; font-weight: 600; color: var(--ink); opacity: .8; }
-.lock .time { font-size: 68px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; color: var(--ink); }
-.lock .ping { margin-top: 34px; max-width: none; grid-template-columns: 34px minmax(0, 1fr) 40px; padding: 12px; }
-.lock .ping .ic { width: 34px; height: 34px; }
-.lock .ping .pic { width: 40px; height: 40px; }
-.lock .ping .acts { grid-column: 2 / span 2; }
-.lock .bar { position: absolute; bottom: 9px; left: 50%; width: 36%; height: 5px; margin-left: -18%; border-radius: 5px; background: var(--ink); opacity: .35; }
-@media (prefers-color-scheme: dark) {
-  .lock { background: #232736; }
-  .lock .screen { background: radial-gradient(120% 60% at 50% 105%, rgb(229 138 88 / .32), rgb(229 138 88 / 0) 70%), #12141C; }
-}
-.how { background: var(--panel); }
-.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
-.how .sec-head { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 780px) { .sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
-.sec-head h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.16; font-weight: 700; }
-.sec-head p { color: var(--soft); font-size: 17px; max-width: 44ch; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
-@media (max-width: 920px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
-.step { display: flex; flex-direction: column; gap: 14px; }
-.frame { background: var(--card); border-radius: 34px; aspect-ratio: 1 / .9; overflow: hidden; display: flex; justify-content: center; padding-top: 28px; }
-.frame picture { display: block; width: 72%; max-width: 270px; }
-.frame img { width: 100%; height: auto; border-radius: 26px 26px 0 0; aspect-ratio: 390 / 560; object-fit: cover; object-position: top; box-shadow: 0 24px 40px -24px rgb(var(--shadow) / .5); }
-.frame.center { align-items: center; padding: 24px; aspect-ratio: auto; min-height: 250px; }
-@media (max-width: 420px) { .frame.center { padding: 14px; } .ping { grid-template-columns: 34px minmax(0, 1fr) 36px; gap: 3px 10px; padding: 12px; } .ping .ic { width: 34px; height: 34px; } .ping .pic { width: 36px; height: 36px; } }
-.step h3 { font-size: 21px; line-height: 1.25; letter-spacing: -0.02em; }
-.step p { color: var(--soft); font-size: 16px; }
-.ping { width: 100%; max-width: 340px; background: color-mix(in srgb, var(--card) 94%, transparent); border-radius: 20px; padding: 14px; display: grid; grid-template-columns: 38px minmax(0, 1fr) 44px; gap: 3px 12px; box-shadow: 0 24px 40px -26px rgb(var(--shadow) / .55), 0 0 0 1px var(--line); }
-.ping .ic { grid-row: span 2; width: 38px; height: 38px; border-radius: 9px; }
-.ping .pic { grid-column: 3; grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 8px; align-self: center; object-fit: cover; }
-.ping b { font-size: 14px; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
-.ping b small { font-weight: 500; color: var(--soft); font-size: 12px; }
-.ping p { color: var(--soft); font-size: 13.5px; line-height: 1.4; }
-.ping .acts { grid-column: 2 / span 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.ping .acts span { font-size: 12px; font-weight: 600; background: var(--panel); color: var(--ink); border-radius: 99px; padding: 5px 11px; white-space: nowrap; }
+      .calm {
+        border-top: 1px solid var(--line);
+      }
+      .calm .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+        gap: 64px;
+        align-items: center;
+      }
+      @media (max-width: 860px) {
+        .calm .wrap {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 40px;
+        }
+      }
+      .calm h2 {
+        font-size: clamp(32px, 4.6vw, 52px);
+        line-height: 1.16;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+      .calm .copy p {
+        margin-top: 20px;
+        font-size: 18px;
+        color: var(--soft);
+        max-width: 46ch;
+      }
+      .calm .copy p.big {
+        font-size: 20px;
+        color: var(--ink);
+      }
+      .calm .copy p.fine {
+        font-size: 15px;
+      }
+      .lock {
+        justify-self: center;
+        width: min(300px, 100%);
+        aspect-ratio: 9 / 18.5;
+        border-radius: 44px;
+        padding: 10px;
+        background: var(--bezel);
+        box-shadow: 0 40px 60px -40px rgb(var(--shadow) / 0.6);
+      }
+      .lock .screen {
+        height: 100%;
+        border-radius: 35px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 56px 14px 0;
+        background: linear-gradient(180deg, #ede7fb 0%, #fbe3e6 55%, #ffd9b8 100%);
+      }
+      .lock .day {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+        opacity: 0.8;
+      }
+      .lock .time {
+        font-size: 68px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+      .lock .ping {
+        margin-top: 34px;
+        max-width: none;
+        grid-template-columns: 34px minmax(0, 1fr) 40px;
+        padding: 12px;
+      }
+      .lock .ping .ic {
+        width: 34px;
+        height: 34px;
+      }
+      .lock .ping .pic {
+        width: 40px;
+        height: 40px;
+      }
+      .lock .ping .acts {
+        grid-column: 2 / span 2;
+      }
+      .lock .bar {
+        position: absolute;
+        bottom: 9px;
+        left: 50%;
+        width: 36%;
+        height: 5px;
+        margin-left: -18%;
+        border-radius: 5px;
+        background: var(--ink);
+        opacity: 0.35;
+      }
+      @media (prefers-color-scheme: dark) {
+        .lock .screen {
+          background:
+            radial-gradient(120% 60% at 50% 105%, rgb(229 138 88 / 0.32), rgb(229 138 88 / 0) 70%), var(--page);
+        }
+      }
+      .how {
+        background: var(--panel);
+      }
+      .sec-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+        align-items: end;
+      }
+      .how .sec-head {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (max-width: 780px) {
+        .sec-head {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+        }
+      }
+      .sec-head h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.16;
+        font-weight: 700;
+      }
+      .sec-head p {
+        color: var(--soft);
+        font-size: 17px;
+        max-width: 44ch;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        margin-top: 56px;
+      }
+      @media (max-width: 920px) {
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 48px;
+        }
+      }
+      .step {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .frame {
+        background: var(--card);
+        border-radius: 34px;
+        aspect-ratio: 1 / 0.9;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        padding-top: 28px;
+      }
+      .frame picture {
+        display: block;
+        width: 72%;
+        max-width: 270px;
+      }
+      .frame img {
+        width: 100%;
+        height: auto;
+        border-radius: 26px 26px 0 0;
+        aspect-ratio: 390 / 560;
+        object-fit: cover;
+        object-position: top;
+        box-shadow: 0 24px 40px -24px rgb(var(--shadow) / 0.5);
+      }
+      .frame.center {
+        align-items: center;
+        padding: 24px;
+        aspect-ratio: auto;
+        min-height: 250px;
+      }
+      @media (max-width: 420px) {
+        .frame.center {
+          padding: 14px;
+        }
+        .ping {
+          grid-template-columns: 34px minmax(0, 1fr) 36px;
+          gap: 3px 10px;
+          padding: 12px;
+        }
+        .ping .ic {
+          width: 34px;
+          height: 34px;
+        }
+        .ping .pic {
+          width: 36px;
+          height: 36px;
+        }
+      }
+      .step h3 {
+        font-size: 21px;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+      .step p {
+        color: var(--soft);
+        font-size: 16px;
+      }
+      .ping {
+        width: 100%;
+        max-width: 340px;
+        background: color-mix(in srgb, var(--card) 94%, transparent);
+        border-radius: 20px;
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr) 44px;
+        gap: 3px 12px;
+        box-shadow:
+          0 24px 40px -26px rgb(var(--shadow) / 0.55),
+          0 0 0 1px var(--line);
+      }
+      .ping .ic {
+        grid-row: span 2;
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+      }
+      .ping .pic {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        align-self: center;
+        object-fit: cover;
+      }
+      .ping b {
+        font-size: 14px;
+        color: var(--ink);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .ping b small {
+        font-weight: 500;
+        color: var(--soft);
+        font-size: 12px;
+      }
+      .ping p {
+        color: var(--soft);
+        font-size: 13.5px;
+        line-height: 1.4;
+      }
+      .ping .acts {
+        grid-column: 2 / span 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .ping .acts span {
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 99px;
+        padding: 5px 11px;
+        white-space: nowrap;
+      }
 
+      .privacy {
+        background: var(--band);
+        color: var(--on-band);
+      }
+      .privacy .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 56px;
+        align-items: center;
+      }
+      @media (max-width: 920px) {
+        .privacy .wrap {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+        }
+      }
+      .privacy h2 {
+        color: var(--on-band);
+        font-size: clamp(32px, 4.6vw, 52px);
+        line-height: 1.14;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+      .privacy dl {
+        margin: 0;
+        display: grid;
+        gap: 0;
+      }
+      .privacy dl div {
+        padding: 16px 0;
+        border-top: 1px solid color-mix(in srgb, var(--on-band) 18%, transparent);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+      .privacy dl div:last-child {
+        border-bottom: 1px solid color-mix(in srgb, var(--on-band) 18%, transparent);
+      }
+      .privacy .hl {
+        color: var(--on-band-hl);
+      }
+      .privacy dt {
+        font-weight: 600;
+      }
+      .privacy dd {
+        margin: 0;
+        color: var(--on-band-soft);
+        font-size: 15.5px;
+      }
 
-.privacy { background: var(--band); color: var(--on-band); }
-.privacy .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
-@media (max-width: 920px) { .privacy .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
-.privacy h2 { color: var(--on-band); font-size: clamp(32px, 4.6vw, 52px); line-height: 1.14; letter-spacing: -0.03em; font-weight: 700; }
-.privacy dl { margin: 0; display: grid; gap: 0; }
-.privacy dl div { padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--on-band) 18%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
-.privacy dl div:last-child { border-bottom: 1px solid color-mix(in srgb, var(--on-band) 18%, transparent); }
-.privacy .hl { color: var(--on-band-hl); }
-.privacy dt { font-weight: 600; }
-.privacy dd { margin: 0; color: var(--on-band-soft); font-size: 15.5px; }
+      .pricing .plans {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 48px;
+        max-width: 760px;
+      }
+      @media (max-width: 640px) {
+        .pricing .plans {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .plan {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .plan.pro {
+        background: var(--panel);
+        border-color: var(--line);
+      }
+      .plan .name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--soft);
+      }
+      .plan .price {
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        color: var(--ink);
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      .plan .once {
+        margin: -4px 0 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .plan .price small {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--soft);
+        letter-spacing: 0;
+      }
+      .plan ul {
+        margin: 6px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 15.5px;
+      }
+      .plan li {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 8px;
+        color: var(--ink);
+      }
+      .plan li::before {
+        content: '';
+        width: 16px;
+        height: 16px;
+        margin-top: 0.3em;
+        background: var(--accent);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+      }
+      .fine {
+        margin-top: 18px;
+        font-size: 13.5px;
+        color: var(--soft);
+        max-width: 60ch;
+      }
 
-.pricing .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; max-width: 760px; }
-@media (max-width: 640px) { .pricing .plans { grid-template-columns: minmax(0, 1fr); } }
-.plan { background: var(--card); border: 1px solid var(--line); border-radius: 30px; padding: 30px; display: flex; flex-direction: column; gap: 12px; }
-.plan.pro { background: var(--panel); border-color: var(--line); }
-.plan .name { font-size: 15px; font-weight: 600; color: var(--soft); }
-.plan .price { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
-.plan .once { margin: -4px 0 0; font-size: 15px; font-weight: 600; color: var(--accent); }
-.plan .price small { font-size: 16px; font-weight: 500; color: var(--soft); letter-spacing: 0; }
-.plan ul { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
-.plan li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; color: var(--ink); }
-.plan li::before { content: ""; width: 16px; height: 16px; margin-top: .3em; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-.fine { margin-top: 18px; font-size: 13.5px; color: var(--soft); max-width: 70ch; }
+      .faq-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 56px;
+      }
+      @media (max-width: 860px) {
+        .faq-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+        }
+      }
+      .faq-grid h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.16;
+        font-weight: 700;
+      }
+      .faq-grid > div > p {
+        margin-top: 16px;
+        color: var(--soft);
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+      }
+      details:first-of-type {
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 0;
+        font-weight: 600;
+        font-size: 18px;
+        color: var(--ink);
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: '';
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-right: 1.5px solid var(--soft);
+        border-bottom: 1.5px solid var(--soft);
+        transform: rotate(45deg) translateY(-3px);
+        transition: transform 0.2s ease;
+      }
+      details[open] summary::after {
+        transform: rotate(-135deg) translateX(-2px);
+      }
+      details p {
+        padding: 0 0 22px;
+        color: var(--soft);
+        max-width: 58ch;
+      }
 
-.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; }
-@media (max-width: 860px) { .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
-.faq-grid h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.16; font-weight: 700; }
-.faq-grid > div > p { margin-top: 16px; color: var(--soft); }
-details { border-bottom: 1px solid var(--line); }
-details:first-of-type { border-top: 1px solid var(--line); }
-summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 600; font-size: 18px; color: var(--ink); }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 1.5px solid var(--soft); border-bottom: 1.5px solid var(--soft); transform: rotate(45deg) translateY(-3px); transition: transform .2s ease; }
-details[open] summary::after { transform: rotate(-135deg) translateX(-2px); }
-details p { padding: 0 0 22px; color: var(--soft); max-width: 58ch; }
-
-.closing { text-align: center; padding-block: 96px 120px; border-top: 1px solid var(--line); }
-.closing h2 { font-size: clamp(32px, 4.6vw, 54px); letter-spacing: -0.03em; line-height: 1.14; font-weight: 700; }
-.closing p { margin: 18px auto 30px; color: var(--soft); max-width: 46ch; }
-.mail { font-weight: 600; color: var(--ink); user-select: all; }
-footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; }
-footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-block: -6px; }
-footer nav a { display: inline-block; padding-block: 6px; }
-footer a { text-decoration: none; }
-footer a:hover { color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .faces circle { transition: none !important; } }
-  /* By day, a sunrise: a lilac-to-peach sky behind the top of the page with the sun rising behind the phone, a blush-white
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .faces circle,
+        .faces image {
+          transition: none !important;
+        }
+      }
+      /* By day, a sunrise: a lilac-to-peach sky behind the top of the page with the sun rising behind the phone, a blush-white
    page, and a soft peach glow rising from the bottom of the screen, where the night's embers glow. Day only. */
-@media (prefers-color-scheme: light) {
-  header.top { background: rgb(255 250 248 / .86); }
-  main { position: relative; overflow-x: clip; }
-  main::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: 0; right: 0; top: -69px; height: 1000px;
-    background:
-      radial-gradient(ellipse 560px 420px at calc(50% + min(300px, 26vw)) 780px, rgb(255 181 71 / .62), rgb(255 181 71 / .28) 45%, rgb(255 181 71 / 0) 100%),
-      radial-gradient(ellipse 120% 360px at 50% 1000px, rgb(255 217 184 / 1), rgb(255 217 184 / 0) 100%),
-      linear-gradient(180deg, #EFE1F4 0, #F8DFEA 34%, #FBE3E6 56%, #FFD9B8 88%, rgb(255 255 255 / 0) 100%);
-    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%); }
-  @media (max-width: 920px) { main::before { height: 1560px;
-    background:
-      radial-gradient(ellipse 120% 380px at 50% 1200px, rgb(255 181 71 / .6), rgb(255 181 71 / .26) 48%, rgb(255 181 71 / 0) 100%),
-      linear-gradient(180deg, #EFE1F4 0, #F8DFEA 28%, #FBE3E6 56%, #FFD9B8 84%, rgb(255 255 255 / 0) 100%); } }
-  .visual { background: transparent; border-radius: 0; }
-  .device { box-shadow: 0 40px 80px -30px rgb(35 17 58 / .45); }
-  .how { background: var(--page); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .shot { background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
-  .group { background: #FFFFFF; box-shadow: 0 0 0 1px var(--line); }
-  .plan.pro { background: #FFFFFF; border-color: #E9C9AE; }
-  .closing { position: relative; isolation: isolate; border-top: 0; }
-  .closing::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: 0; right: 0; bottom: 0; height: 300px;
-    background: radial-gradient(ellipse 70% 100% at 50% 100%, rgb(255 200 150 / .85), rgb(251 227 230 / .5) 55%, rgb(255 255 255 / 0) 100%); }
-  body::before { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; z-index: -2; pointer-events: none;
-    background: linear-gradient(to top, rgb(255 190 140 / .30), rgb(255 190 140 / 0)); }
-}
-</style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "WebSite", "@id": "https://pitblacktulips.github.io/#website", "name": "OhHey", "url": "https://pitblacktulips.github.io/",
-        "inLanguage": "en-GB" },
-      { "@type": "MobileApplication", "name": "OhHey", "url": "https://pitblacktulips.github.io/",
-        "description": "A private iPhone and Android app that reminds you to keep in touch with close friends: who you haven’t seen in a while, who’s free when you are, and every birthday. No account, and everything stays on your phone.",
-        "operatingSystem": "iOS, Android", "applicationCategory": "LifestyleApplication", "inLanguage": "en-GB",
-        "screenshot": "https://pitblacktulips.github.io/images/app/home-light.webp",
-        "offers": [
-          { "@type": "Offer", "name": "Free, up to 6 friends", "price": "0", "priceCurrency": "GBP" },
-          { "@type": "Offer", "name": "Premium, yearly", "price": "9.99", "priceCurrency": "GBP" },
-          { "@type": "Offer", "name": "Premium, buy once", "price": "24.99", "priceCurrency": "GBP" }
-        ] }
-    ]
-  }
-  </script>
-</head>
-<body>
-  <header class="top">
-    <div class="wrap nav">
-      <a class="brand" href="#top">
-        <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ohheySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDE7FB"/><stop offset=".6" stop-color="#FBE3E6"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient><linearGradient id="ohheyFlame" gradientUnits="userSpaceOnUse" x1="50" y1="84" x2="50" y2="14"><stop offset="0" stop-color="#FFD166"/><stop offset=".5" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E8431F"/></linearGradient></defs><rect width="100" height="100" rx="26" fill="url(#ohheySky)"/><g transform="rotate(-10 52 50)"><g transform="translate(2 3.5)" fill="#23113A" opacity=".18"><path d="M29 63 L19 84 L42 74 Z"/><circle cx="52" cy="47" r="31"/></g><g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" opacity=".6"><path d="M29 63 L19 84 L42 74 Z"/><circle cx="52" cy="47" r="31"/></g><g fill="url(#ohheyFlame)"><path d="M29 63 L19 84 L42 74 Z"/><circle cx="52" cy="47" r="31"/></g><path d="M37 50 Q52 67 67 46" fill="none" stroke="#23113A" stroke-width="7.5" stroke-linecap="round"/></g></svg>
-        <span class="name">OhHey <span class="tagline">Reminders for friends</span></span>
-      </a>
-      <ul><li><a href="#how">How it works</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#questions">Questions</a></li></ul>
-      <a class="btn small" href="mailto:appohhey@gmail.com?subject=Early%20access">Get early access</a>
-    </div>
-  </header>
-
-  <main id="top">
-    <div class="wrap hero">
-      <div>
-        <h1>Turn “we should catch up” <span class="soft">into plans.</span></h1>
-        <p class="lead">OhHey is a private iPhone and Android app that helps you keep in touch with the friends and family you care about. See at a glance who you haven’t seen in a while, get a gentle nudge before anyone drifts, and when you’ve got a free evening, it suggests who to message. It even remembers the little things, like the new job or the house move, so you know just what to ask.</p>
-        <div class="cta">
-          <a class="btn" href="mailto:appohhey@gmail.com?subject=Early%20access">Get early access</a>
-          <small>Coming to iPhone and Android</small>
-        </div>
-        <ul class="facts"><li><b>No account.</b> Open it and start</li><li><b>No ads.</b> Nothing to sell</li><li><b>Private.</b> It all stays on your phone</li></ul>
+      @media (prefers-color-scheme: light) {
+        header.top {
+          background: color-mix(in srgb, var(--page) 86%, transparent);
+        }
+        main {
+          position: relative;
+          overflow-x: clip;
+        }
+        main::before {
+          content: '';
+          position: absolute;
+          z-index: -1;
+          pointer-events: none;
+          left: 0;
+          right: 0;
+          top: -69px;
+          height: 1000px;
+          background:
+            radial-gradient(
+              ellipse 560px 420px at calc(50% + min(300px, 26vw)) 780px,
+              rgb(255 181 71 / 0.62),
+              rgb(255 181 71 / 0.28) 45%,
+              rgb(255 181 71 / 0) 100%
+            ),
+            radial-gradient(ellipse 120% 360px at 50% 1000px, rgb(255 217 184 / 1), rgb(255 217 184 / 0) 100%),
+            linear-gradient(180deg, #efe1f4 0, #f8dfea 34%, #fbe3e6 56%, #ffd9b8 88%, rgb(255 255 255 / 0) 100%);
+          -webkit-mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0, #000 78%, transparent 100%);
+        }
+        @media (max-width: 920px) {
+          main::before {
+            height: 1560px;
+            background:
+              radial-gradient(
+                ellipse 120% 380px at 50% 1200px,
+                rgb(255 181 71 / 0.6),
+                rgb(255 181 71 / 0.26) 48%,
+                rgb(255 181 71 / 0) 100%
+              ),
+              linear-gradient(180deg, #efe1f4 0, #f8dfea 28%, #fbe3e6 56%, #ffd9b8 84%, rgb(255 255 255 / 0) 100%);
+          }
+        }
+        .device {
+          box-shadow: 0 40px 80px -30px rgb(35 17 58 / 0.45);
+        }
+        .how {
+          background: var(--page);
+          border-top: 1px solid var(--line);
+          border-bottom: 1px solid var(--line);
+        }
+        .plan.pro {
+          background: var(--card);
+          border-color: var(--plan-edge);
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://pitblacktulips.github.io/#website",
+            "name": "OhHey",
+            "url": "https://pitblacktulips.github.io/",
+            "inLanguage": "en-GB"
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "OhHey",
+            "url": "https://pitblacktulips.github.io/",
+            "description": "A private iPhone and Android app that reminds you to keep in touch with close friends: who you haven’t seen in a while, who’s free when you are, and every birthday. No account, and everything stays on your phone.",
+            "operatingSystem": "iOS, Android",
+            "applicationCategory": "LifestyleApplication",
+            "inLanguage": "en-GB",
+            "screenshot": "https://pitblacktulips.github.io/images/app/home-light.webp",
+            "offers": [
+              { "@type": "Offer", "name": "Free, up to 6 friends", "price": "0", "priceCurrency": "GBP" },
+              { "@type": "Offer", "name": "Premium, yearly", "price": "9.99", "priceCurrency": "GBP" },
+              { "@type": "Offer", "name": "Premium, buy once", "price": "24.99", "priceCurrency": "GBP" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap nav">
+        <a class="brand" href="#">
+          <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="ohheySky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#EDE7FB" />
+                <stop offset=".6" stop-color="#FBE3E6" />
+                <stop offset="1" stop-color="#FFD9B8" />
+              </linearGradient>
+              <linearGradient id="ohheyFlame" gradientUnits="userSpaceOnUse" x1="50" y1="84" x2="50" y2="14">
+                <stop offset="0" stop-color="#FFD166" />
+                <stop offset=".5" stop-color="#FF8A3D" />
+                <stop offset="1" stop-color="#E8431F" />
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="26" fill="url(#ohheySky)" />
+            <g transform="rotate(-10 52 50)">
+              <g transform="translate(2 3.5)" fill="#23113A" opacity=".18">
+                <path d="M29 63 L19 84 L42 74 Z" />
+                <circle cx="52" cy="47" r="31" />
+              </g>
+              <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" opacity=".6">
+                <path d="M29 63 L19 84 L42 74 Z" />
+                <circle cx="52" cy="47" r="31" />
+              </g>
+              <g fill="url(#ohheyFlame)">
+                <path d="M29 63 L19 84 L42 74 Z" />
+                <circle cx="52" cy="47" r="31" />
+              </g>
+              <path d="M37 50 Q52 67 67 46" fill="none" stroke="#23113A" stroke-width="7.5" stroke-linecap="round" />
+            </g>
+          </svg>
+          <span class="name">OhHey <span class="tagline">Reminders for friends</span></span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#questions">Questions</a></li>
+          </ul>
+        </nav>
+        <a class="btn small" href="mailto:appohhey@gmail.com?subject=Early%20access">Get early access</a>
       </div>
+    </header>
 
-      <div class="visual">
-        <div class="device">
-          <picture>
-            <source srcset="images/app/home-dark.webp" media="(prefers-color-scheme: dark)" />
-            <img src="images/app/home-light.webp" alt="OhHey’s Home screen: who you could see now, and the friends drifting a bit." width="402" height="874" fetchpriority="high" />
-          </picture>
-        </div>
-      </div>
-    </div>
-
-    <section class="statement">
-      <div class="wrap">
-        <h2>It’s not that you <span style="color:var(--accent)">don’t care.</span></h2>
-        <p>Weeks turn into months, and then it feels awkward to get in touch. It happens to anyone with a busy life, and especially to <a href="adhd.html">people with ADHD</a>. OhHey does the remembering, so you can do the caring.</p>
-      </div>
-    </section>
-
-    <section class="calm" id="calm">
-      <div class="wrap">
-        <div class="copy">
-          <h2>Built to be <span style="color:var(--accent)">put down.</span></h2>
-          <p class="big">Most apps want more of your time. OhHey wants as little as it can, so the time goes to your friends instead of your phone.</p>
-          <p>There’s nothing to scroll, nothing to like and nothing to keep up. The icon never shows a red number. On most days you’ll hear from OhHey once at most: one nudge, about one friend, and only when they’re due.</p>
-          <p class="fine">Birthdays, plan check-ins and a weekly round-up come now and then, and you can switch off each one.</p>
-        </div>
-        <div class="lock" role="img" aria-label="A phone’s lock screen at 9:00 with a single notification: Oh hey, Ellie’s due a catch-up. Last time: her birthday drinks.">
-          <div class="screen">
-            <div class="day">Tuesday</div>
-            <div class="time">9:00</div>
-            <div class="ping">
-              <img class="ic" src="images/app/icon-180.png" alt="" width="34" height="34" />
-              <b>Oh hey, Ellie’s due a catch-up <small>now</small></b>
-              <p>Due this week. Last time: her birthday drinks.</p>
-              <img class="pic" src="images/friends/ellie.webp" alt="" width="40" height="40" loading="lazy" />
-              <div class="acts"><span>Message</span><span>Met up</span></div>
+    <main id="main">
+      <div class="wrap hero">
+        <div>
+          <h1>Turn “we should catch up” <span class="soft">into plans.</span></h1>
+          <p class="lead">
+            OhHey is a private iPhone and Android app that helps you keep in touch with the friends and family you care
+            about. See at a glance who you haven’t seen in a while, get a gentle nudge before anyone drifts, and when
+            you’ve got a free evening, it suggests who to message. It even remembers the little things, like the new job
+            or the house move, so you know just what to ask.
+          </p>
+          <div class="cta">
+            <a class="btn" href="mailto:appohhey@gmail.com?subject=Early%20access">Get early access</a>
+            <small>Coming to iPhone and Android</small>
+          </div>
+          <div class="getit">
+            <div class="addr">
+              <span class="mail">appohhey@gmail.com</span>
+              <button class="copy" type="button" aria-label="Copy email address">Copy</button
+              ><span class="copy-status sr-only" role="status" aria-live="polite"></span>
             </div>
-            <div class="bar"></div>
+            <p class="next">It opens an email to us: just say which phone you have.</p>
+          </div>
+          <ul class="facts">
+            <li><b>No account.</b> Open it and start</li>
+            <li><b>No ads.</b> Nothing to sell</li>
+            <li><b>Private.</b> It all stays on your phone</li>
+          </ul>
+        </div>
+
+        <div class="visual">
+          <div class="device">
+            <picture>
+              <source srcset="images/app/home-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img
+                src="images/app/home-light.webp"
+                alt="OhHey’s Home screen: who you could see tonight, and the friends drifting a bit."
+                width="402"
+                height="874"
+                fetchpriority="high" />
+            </picture>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="how" id="how">
-      <div class="wrap">
-        <div class="sec-head">
-          <div><h2>Set it up once, and it keeps an eye on who’s due.</h2></div>
+      <section class="statement">
+        <div class="wrap">
+          <h2>It’s not that you <span style="color: var(--accent)">don’t care.</span></h2>
+          <p>
+            Weeks turn into months, and then it feels awkward to get in touch. It happens to anyone with a busy life,
+            and especially to <a href="adhd.html">people with ADHD</a>. OhHey does the remembering, so you can do the
+            caring.
+          </p>
         </div>
-        <div class="steps">
-          <div class="step">
-            <div class="frame">
-              <picture>
-                <source srcset="images/app/profile-dark.webp" media="(prefers-color-scheme: dark)" />
-                <img src="images/app/profile-light.webp" alt="A friend’s profile in OhHey, with two rings round their initials and buttons to message, plan or log a catch-up." width="402" height="874" loading="lazy" />
-              </picture>
-            </div>
-            <h3>Add the people you want to see more</h3>
-            <p>Say how often you’d like to meet up, and how often just to be in touch.</p>
+      </section>
+
+      <section class="calm" id="calm">
+        <div class="wrap">
+          <div class="copy">
+            <h2>Built to be <span style="color: var(--accent)">put down.</span></h2>
+            <p class="big">
+              Most apps want more of your time. OhHey wants as little as it can, so the time goes to your friends
+              instead of your phone.
+            </p>
+            <p>
+              There’s nothing to scroll, nothing to like and nothing to keep up. The icon never shows a red number. On
+              most days you’ll hear from OhHey once at most: one nudge, about one friend, and only when they’re due.
+            </p>
+            <p class="fine">
+              Birthdays, plan check-ins and a weekly round-up come now and then, and you can switch off each one.
+            </p>
           </div>
-          <div class="step">
-            <div class="frame">
-              <picture>
-                <source srcset="images/app/free-dark.webp" media="(prefers-color-scheme: dark)" />
-                <img src="images/app/free-light.webp" alt="Who could I see?: friends nearby who are up for it at short notice and due a catch-up." width="402" height="874" loading="lazy" />
-              </picture>
+          <div
+            class="lock"
+            role="img"
+            aria-label="A phone’s lock screen at 9:00 with a single notification: Oh hey, Ellie’s due a catch-up. Last time: her birthday drinks.">
+            <div class="screen">
+              <div class="day">Tuesday</div>
+              <div class="time">9:00</div>
+              <div class="ping">
+                <img class="ic" src="images/app/icon-180.png" alt="" width="34" height="34" />
+                <b>Oh hey, Ellie’s due a catch-up <small>now</small></b>
+                <p>Due this week. Last time: her birthday drinks.</p>
+                <img class="pic" src="images/friends/ellie.webp" alt="" width="40" height="40" loading="lazy" />
+                <div class="acts"><span>Message</span><span>Met up</span></div>
+              </div>
+              <div class="bar"></div>
             </div>
-            <h3>See who’s due, and who’s free</h3>
-            <p>Got an evening? OhHey suggests who’s nearby, up for it, and due a catch-up.</p>
           </div>
-          <div class="step">
-            <div class="frame center">
-              <div class="ping" role="img" aria-label="A notification: Oh hey, Sam’s due a catch-up. Due 3 weeks ago. Last time: new job at the studio. Buttons: Message, Met up, Snooze a week.">
-                <img class="ic" src="images/app/icon-180.png" alt="" width="38" height="38" />
-                <b>Oh hey, Sam’s due a catch-up <small>9:00</small></b>
-                <p>Due 3 weeks ago. Last time: new job at the studio.</p>
-                <img class="pic" src="images/friends/sam.webp" alt="" width="44" height="44" loading="lazy" />
-                <div class="acts"><span>Message</span><span>Met up</span><span>Snooze a week</span></div>
+        </div>
+      </section>
+
+      <section class="how" id="how">
+        <div class="wrap">
+          <div class="sec-head">
+            <div><h2>Set it up once, and it keeps an eye on who’s due.</h2></div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="frame">
+                <picture>
+                  <source srcset="images/app/profile-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="images/app/profile-light.webp"
+                    alt="A friend’s profile in OhHey, with their photo inside two rings and buttons to message, plan or log a catch-up."
+                    width="402"
+                    height="874"
+                    loading="lazy" />
+                </picture>
+              </div>
+              <h3>Add the people you want to see more</h3>
+              <p>Say how often you’d like to meet up, and how often just to be in touch.</p>
+            </div>
+            <div class="step">
+              <div class="frame">
+                <picture>
+                  <source srcset="images/app/free-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="images/app/free-light.webp"
+                    alt="Who could I see?: friends nearby who are up for it at short notice and due a catch-up."
+                    width="402"
+                    height="874"
+                    loading="lazy" />
+                </picture>
+              </div>
+              <h3>See who’s due, and who’s free</h3>
+              <p>Got an evening? OhHey suggests who’s nearby, up for it, and due a catch-up.</p>
+            </div>
+            <div class="step">
+              <div class="frame center">
+                <div
+                  class="ping"
+                  role="img"
+                  aria-label="A notification: Oh hey, Sam’s due a catch-up. Due 3 weeks ago. Last time: new job at the studio. Buttons: Message, Met up, Snooze a week.">
+                  <img class="ic" src="images/app/icon-180.png" alt="" width="38" height="38" />
+                  <b>Oh hey, Sam’s due a catch-up <small>9:00</small></b>
+                  <p>Due 3 weeks ago. Last time: new job at the studio.</p>
+                  <img class="pic" src="images/friends/sam.webp" alt="" width="44" height="44" loading="lazy" />
+                  <div class="acts"><span>Message</span><span>Met up</span><span>Snooze a week</span></div>
+                </div>
+              </div>
+              <h3>A gentle nudge, at the right moment</h3>
+              <p>One friend at a time, with a message ready to send, and no streaks to keep up.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rings" id="rings">
+        <div class="wrap rings-grid">
+          <div class="demo" role="group" aria-label="Try it: the rings round each friend">
+            <div class="demo-head"><b>Tap a face to catch up</b></div>
+            <div class="faces" id="faces"></div>
+            <p class="sr-only" id="demoStatus" role="status" aria-live="polite"></p>
+            <div class="slider">
+              <label for="skip">Skip ahead</label>
+              <input id="skip" type="range" min="0" max="42" value="0" step="1" />
+              <output id="skipOut" for="skip">Today</output>
+            </div>
+          </div>
+          <div class="rings-copy">
+            <h2>Two rings round every friend.</h2>
+            <p class="lead">
+              Each ring is a countdown. It starts full when you catch up, and empties as the days pass, until it’s time
+              to get in touch again.
+            </p>
+            <ul class="ring-list">
+              <li>
+                <i class="k-ring outer big"></i>
+                <div>
+                  <b>The outer ring is for meeting up.</b> Full when you’ve just seen them, empty when it’s time to meet
+                  again: every month, say.
+                </div>
+              </li>
+              <li>
+                <i class="k-ring inner big"></i>
+                <div>
+                  <b>The inner ring is for keeping in touch.</b> A message, a call, a voice note. It runs on its own,
+                  shorter clock: every week, say.
+                </div>
+              </li>
+            </ul>
+            <ul class="ring-colours">
+              <li><i style="background: var(--ok)"></i><b>Green</b> plenty of time</li>
+              <li><i style="background: var(--soon)"></i><b>Gold</b> due within a week</li>
+              <li><i style="background: var(--over)"></i><b>Orange</b> drifting, and their face starts to fade</li>
+            </ul>
+            <p class="hint">
+              Drag <b>Skip ahead</b> to watch the rings drain, then tap a face to log a catch-up and fill them up again.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" id="more">
+        <div class="wrap more-grid">
+          <div class="frame">
+            <picture>
+              <source srcset="images/app/plans-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img
+                src="images/app/plans-light.webp"
+                alt="Plans: the plans coming up this month, and who to ask next."
+                width="402"
+                height="874"
+                loading="lazy" />
+            </picture>
+          </div>
+          <div>
+            <h2>Everything in one place.</h2>
+            <div class="features">
+              <div class="feature">
+                <h3>Two rhythms</h3>
+                <p>Meet up monthly, message weekly: each friend their own pace.</p>
+              </div>
+              <div class="feature">
+                <h3>Your messengers</h3>
+                <p>One tap to WhatsApp, iMessage, Signal, Telegram or text, with an opener ready.</p>
+              </div>
+              <div class="feature">
+                <h3>Birthdays and plans</h3>
+                <p>Every birthday for the year, plans in your calendar, and “how did it go?” after.</p>
+              </div>
+              <div class="feature">
+                <h3>Friends abroad</h3>
+                <p>Their time now, and the best times to call, from both your weeks.</p>
+              </div>
+              <div class="feature">
+                <h3>Notes</h3>
+                <p>The new job, the house move: read it before you see them.</p>
+              </div>
+              <div class="feature">
+                <h3>Widgets</h3>
+                <p>Faces and rings on your home screen, so nobody vanishes from view.</p>
               </div>
             </div>
-            <h3>A gentle nudge, at the right moment</h3>
-            <p>One friend at a time, with a message ready to send, and no streaks to keep up.</p>
+            <p class="all-features"><a href="features.html">See everything OhHey does →</a></p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="rings" id="rings">
-      <div class="wrap rings-grid">
-        <div class="demo" role="group" aria-label="Try it: the rings round each friend">
-          <div class="demo-head"><b>Tap a face to catch up</b></div>
-          <div class="faces" id="faces"></div>
-          <div class="slider">
-            <label for="skip">Skip ahead</label>
-            <input id="skip" type="range" min="0" max="42" value="0" step="1" />
-            <output id="skipOut" for="skip">Today</output>
+      <section class="privacy" id="privacy">
+        <div class="wrap">
+          <div>
+            <h2>There’s no OhHey server. Your friends are <span class="hl">never sent to us.</span></h2>
+          </div>
+          <dl>
+            <div>
+              <dt>No account, no sign-up</dt>
+              <dd>Open the app and start.</dd>
+            </div>
+            <div>
+              <dt>No ads, no tracking</dt>
+              <dd>
+                Nothing about your friends ever reaches us: only an optional crash report, and a receipt if you buy
+                Premium.
+              </dd>
+            </div>
+            <div>
+              <dt>Rough areas, never live location</dt>
+              <dd>You choose a neighbourhood for each friend.</dd>
+            </div>
+            <div>
+              <dt>Backups to your own cloud</dt>
+              <dd>iCloud or Google Drive, in a folder only OhHey can open.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <div class="wrap">
+          <div class="sec-head">
+            <div><h2>Free for your closest six.</h2></div>
+            <p>Everything works in the free version. Premium makes room for everyone else.</p>
+          </div>
+          <div class="plans">
+            <div class="plan">
+              <span class="name">Free</span>
+              <div class="price">£0</div>
+              <ul>
+                <li>Up to 6 friends, plus people you live with</li>
+                <li>Every feature</li>
+                <li>No ads, no account</li>
+              </ul>
+            </div>
+            <div class="plan pro">
+              <span class="name">Premium</span>
+              <div class="price">£9.99 <small>a year</small></div>
+              <p class="once">or £24.99 once, yours for good</p>
+              <ul>
+                <li>As many friends as you like</li>
+                <li>Everything in Free</li>
+                <li>Supports a small, independent app</li>
+              </ul>
+            </div>
+          </div>
+          <p class="fine">
+            Premium is a yearly subscription through the App Store or Google Play, priced in your local currency. It
+            renews automatically unless you cancel at least 24 hours before the end of the year, and you can cancel any
+            time in your store account. If it ends, you keep every friend you’ve added. Or buy it once, with a single
+            payment and nothing to renew. See the <a href="terms.html">terms of use</a>.
+          </p>
+        </div>
+      </section>
+
+      <section id="questions" style="padding-top: 0">
+        <div class="wrap faq-grid">
+          <div>
+            <h2>Good to know.</h2>
+            <p>Anything else? Email <span class="mail">appohhey@gmail.com</span>.</p>
+          </div>
+          <div>
+            <details open>
+              <summary>Do my friends need the app?</summary>
+              <p>
+                No. Only you use OhHey. It opens WhatsApp, iMessage, Signal, Telegram or your texts to message them.
+              </p>
+            </details>
+            <details>
+              <summary>Does it read my messages?</summary>
+              <p>
+                No. On Android it can notice who messaged you, so it counts as being in touch. It never reads what they
+                said.
+              </p>
+            </details>
+            <details>
+              <summary>Will it nag me?</summary>
+              <p>
+                No. A nudge is about one friend, and only comes on days someone’s due. Birthdays and the weekly check-in
+                come on top, if you want them. You can snooze anyone, or take a break from reminders altogether.
+              </p>
+            </details>
+            <details>
+              <summary>Is it good for people with ADHD?</summary>
+              <p>
+                It was designed with ADHD in mind: friends stay in view, real numbers instead of “a while”, and no
+                streaks or guilt. More on <a href="adhd.html">ADHD and keeping in touch</a>.
+              </p>
+            </details>
+            <details>
+              <summary>What if I get a new phone?</summary>
+              <p>Restore from your own iCloud or Google Drive backup, and everything comes back.</p>
+            </details>
           </div>
         </div>
-        <div class="rings-copy">
-          <h2>Two rings round every friend.</h2>
-          <p class="lead">Each ring is a countdown. It starts full when you catch up, and empties as the days pass, until it’s time to get in touch again.</p>
-          <ul class="ring-list">
-            <li><i class="k-ring outer big"></i><div><b>The outer ring is for meeting up.</b> Full when you’ve just seen them, empty when it’s time to meet again: every month, say.</div></li>
-            <li><i class="k-ring inner big"></i><div><b>The inner ring is for keeping in touch.</b> A message, a call, a voice note. It runs on its own, shorter clock: every week, say.</div></li>
-          </ul>
-          <ul class="ring-colours">
-            <li><i style="background:var(--ok)"></i><b>Green</b> plenty of time</li>
-            <li><i style="background:var(--soon)"></i><b>Amber</b> due within a week</li>
-            <li><i style="background:var(--over)"></i><b>Orange</b> drifting, and their face starts to fade</li>
-          </ul>
-          <p class="hint">Drag <b>Skip ahead</b> to watch the rings drain, then tap a face to log a catch-up and fill them up again.</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="more" id="more">
-      <div class="wrap more-grid">
-        <div class="frame">
-          <picture>
-            <source srcset="images/app/plans-dark.webp" media="(prefers-color-scheme: dark)" />
-            <img src="images/app/plans-light.webp" alt="Plans: coming up this month and next, with who you’re still waiting to hear back from." width="402" height="874" loading="lazy" />
-          </picture>
-        </div>
-        <div>
-          <h2>Everything in one place.</h2>
-          <div class="features">
-            <div class="feature"><h3>Two rhythms</h3><p>Meet up monthly, message weekly: each friend their own pace.</p></div>
-            <div class="feature"><h3>Your messengers</h3><p>One tap to WhatsApp, iMessage, Signal, Telegram or text, with an opener ready.</p></div>
-            <div class="feature"><h3>Birthdays and plans</h3><p>Every birthday for the year, plans in your calendar, and “how did it go?” after.</p></div>
-            <div class="feature"><h3>Friends abroad</h3><p>Their time now, and the best times to call, from both your weeks.</p></div>
-            <div class="feature"><h3>Notes</h3><p>The new job, the house move: read it before you see them.</p></div>
-            <div class="feature"><h3>Widgets</h3><p>Faces and rings on your home screen, so nobody vanishes from view.</p></div>
+      <section class="closing">
+        <div class="wrap">
+          <h2>Be first to try it.</h2>
+          <p>
+            OhHey is coming to iPhone and Android. Drop us a line at <span class="mail">appohhey@gmail.com</span> and
+            we’ll let you know.
+          </p>
+          <a class="btn" href="mailto:appohhey@gmail.com?subject=Early%20access">Get early access</a>
+          <div class="getit">
+            <div class="addr">
+              <span class="mail">appohhey@gmail.com</span>
+              <button class="copy" type="button" aria-label="Copy email address">Copy</button
+              ><span class="copy-status sr-only" role="status" aria-live="polite"></span>
+            </div>
+            <p class="next">It opens an email to us: just say which phone you have.</p>
           </div>
-          <p class="all-features"><a href="features.html">See everything OhHey does →</a></p>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <section class="privacy" id="privacy">
+    <footer>
       <div class="wrap">
-        <div><h2>There’s no OhHey server. Your friends are <span class="hl">never sent to us.</span></h2></div>
-        <dl>
-          <div><dt>No account, no sign-up</dt><dd>Open the app and start.</dd></div>
-          <div><dt>No ads, no tracking</dt><dd>Nothing about your friends ever reaches us: only an optional crash report, and a receipt if you buy Premium.</dd></div>
-          <div><dt>Rough areas, never live location</dt><dd>You choose a neighbourhood for each friend.</dd></div>
-          <div><dt>Backups to your own cloud</dt><dd>iCloud or Google Drive, in a folder only OhHey can open.</dd></div>
-        </dl>
+        <span>© 2026 OhHey</span>
+        <nav>
+          <a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a
+          ><a href="mailto:appohhey@gmail.com">Contact</a>
+        </nav>
       </div>
-    </section>
+    </footer>
 
-    <section class="pricing" id="pricing">
-      <div class="wrap">
-        <div class="sec-head">
-          <div><h2>Free for your closest six.</h2></div>
-          <p>Everything works in the free version. Premium makes room for everyone else.</p>
-        </div>
-        <div class="plans">
-          <div class="plan"><span class="name">Free</span><div class="price">£0</div><ul><li>Up to 6 friends, plus people you live with</li><li>Every feature</li><li>No ads, no account</li></ul></div>
-          <div class="plan pro"><span class="name">Premium</span><div class="price">£9.99 <small>a year</small></div><p class="once">or £24.99 once, yours for good</p><ul><li>As many friends as you like</li><li>Everything in Free</li><li>Supports a small, independent app</li></ul></div>
-        </div>
-        <p class="fine">Premium is a yearly subscription through the App Store or Google Play, priced in your local currency. It renews automatically unless you cancel at least 24 hours before the end of the year, and you can cancel any time in your store account. If it ends, you keep every friend you’ve added. Or buy it once, with a single payment and nothing to renew. See the <a href="terms.html">terms of use</a>.</p>
-      </div>
-    </section>
+    <script src="site.js" defer></script>
+    <script>
+      // The rings demo: four friends, each with a meet-up and a keep-in-touch rhythm. The slider moves time forward;
+      // tapping someone logs a catch-up, and both rings fill back up.
+      const FRIENDS = [
+        { name: 'Sam', pic: 'images/friends/sam.webp', meet: 30, touch: 7, seen: 9, touched: 2 },
+        { name: 'Priya', pic: 'images/friends/priya.webp', meet: 14, touch: 7, seen: 5, touched: 1 },
+        { name: 'Jo', pic: 'images/friends/jo.webp', meet: 21, touch: 10, seen: 23, touched: 8 },
+        { name: 'Rob', pic: 'images/friends/rob.webp', meet: 60, touch: 30, seen: 4, touched: 4 },
+      ];
+      // The ring colours are the page's own (they change at night), so they stay as variables.
+      const COLORS = { ok: 'var(--ok)', soon: 'var(--soon)', over: 'var(--over)' };
+      let skip = 0;
 
-    <section id="questions" style="padding-top:0">
-      <div class="wrap faq-grid">
-        <div><h2>Good to know.</h2><p>Anything else? Email <span class="mail">appohhey@gmail.com</span>.</p></div>
-        <div>
-          <details open><summary>Do my friends need the app?</summary><p>No. Only you use OhHey. It opens WhatsApp, iMessage, Signal, Telegram or your texts to message them.</p></details>
-          <details><summary>Does it read my messages?</summary><p>No. On Android it can notice who messaged you, so it counts as being in touch. It never reads what they said.</p></details>
-          <details><summary>Will it nag me?</summary><p>No. A nudge is about one friend, and only comes on days someone’s due. Birthdays and the weekly check-in come on top, if you want them. You can snooze anyone, or take a break from reminders altogether.</p></details>
-          <details><summary>Is it good for people with ADHD?</summary><p>It was designed with ADHD in mind: friends stay in view, real numbers instead of “a while”, and no streaks or guilt. More on <a href="adhd.html">ADHD and keeping in touch</a>.</p></details>
-          <details><summary>What if I get a new phone?</summary><p>Restore from your own iCloud or Google Drive backup, and everything comes back.</p></details>
-        </div>
-      </div>
-    </section>
+      // Days since the last catch-up can't be negative. A catch-up logged while skipped ahead (say at +6 weeks) is in
+      // the "future" once you slide back to Today, so it counts as just now (0 days), and the ring shows full but
+      // never fuller. Without this, sliding back showed "Meet in 63d" for a 21-day rhythm.
+      function ring(since, every) {
+        const days = Math.max(0, since);
+        const left = every - days;
+        return {
+          left,
+          remaining: Math.max(0, Math.min(1, 1 - days / every)),
+          color: left < 0 ? COLORS.over : left <= 7 ? COLORS.soon : COLORS.ok,
+        };
+      }
+      const say = (s, label) =>
+        s.left < 0 ? `${label} ${-s.left}d over` : s.left === 0 ? `${label} today` : `${label} in ${s.left}d`;
 
-    <section class="closing">
-      <div class="wrap">
-        <h2>Be first to try it.</h2>
-        <p>OhHey is coming to iPhone and Android. Drop us a line at <span class="mail">appohhey@gmail.com</span> and we’ll let you know.</p>
-        <a class="btn" href="mailto:appohhey@gmail.com?subject=Early%20access">Get early access</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap"><span>© 2026 OhHey</span><nav><a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:appohhey@gmail.com">Contact</a></nav></div>
-  </footer>
-
-  <script>
-    // The rings demo: four friends, each with a meet-up and a keep-in-touch rhythm. The slider moves time forward;
-    // tapping someone logs a catch-up, and both rings fill back up.
-    const FRIENDS = [
-      { name: 'Sam', pic: 'images/friends/sam.webp', meet: 30, touch: 7, seen: 9, touched: 2 },
-      { name: 'Priya', pic: 'images/friends/priya.webp', meet: 14, touch: 7, seen: 5, touched: 1 },
-      { name: 'Jo', pic: 'images/friends/jo.webp', meet: 21, touch: 10, seen: 23, touched: 8 },
-      { name: 'Rob', pic: 'images/friends/rob.webp', meet: 60, touch: 30, seen: 4, touched: 4 },
-    ];
-    // The ring colours are the page's own (they change at night), so they are read from the style each time.
-    const COLORS = { ok: 'var(--ok)', soon: 'var(--soon)', over: 'var(--over)' };
-    let skip = 0;
-
-    function ring(days, every) {
-      const left = every - days;
-      return { left, remaining: Math.max(0, Math.min(1, 1 - days / every)), color: left < 0 ? COLORS.over : left <= 7 ? COLORS.soon : COLORS.ok };
-    }
-    function arc(r, s, w) {
-      const len = 2 * Math.PI * r;
-      const full = s.left < 0 ? 1 : s.remaining;
-      return `<circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="${w}"/>` +
-        `<circle cx="32" cy="32" r="${r}" fill="none" stroke="${s.color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len * full} ${len}" transform="rotate(-90 32 32)" style="transition: stroke-dasharray .5s ease, stroke .5s ease"/>`;
-    }
-    const say = (s, label) => (s.left < 0 ? `${label} ${-s.left}d over` : s.left === 0 ? `${label} today` : `${label} in ${s.left}d`);
-    function render() {
-      const when = skip === 0 ? 'Today' : skip < 14 ? `+${skip} days` : `+${Math.round(skip / 7)} weeks`;
-      document.getElementById('skipOut').textContent = when;
-      document.getElementById('skip').setAttribute('aria-valuetext', skip === 0 ? 'Today' : `${when} from today`);
-      document.getElementById('faces').innerHTML = FRIENDS.map((f, i) => {
-        const meet = ring(f.seen + skip, f.meet);
-        const touch = ring(f.touched + skip, f.touch);
-        const worst = Math.max(1 - meet.remaining, 1 - touch.remaining);
-        const fade = Math.min(0.55, Math.max(0, (worst - 0.8) * 1.4));
-        return `<button class="f" type="button" data-i="${i}" aria-label="${f.name}. ${say(meet, 'Meet up')}. ${say(touch, 'In touch')}. Tap to log a catch-up.">` +
-          `<svg viewBox="0 0 64 64" aria-hidden="true">${arc(28, meet, 4)}${arc(21, touch, 4)}` +
+      // The faces are built once and then only updated, so keyboard focus stays on a tapped face and the rings
+      // can animate from one state to the next.
+      const facesEl = document.getElementById('faces');
+      const RINGS = [
+        ['meet', 28],
+        ['touch', 21],
+      ];
+      facesEl.innerHTML = FRIENDS.map((f, i) => {
+        const circles = RINGS.map(
+          ([k, r]) =>
+            `<circle class="track ${k}" cx="32" cy="32" r="${r}" fill="none" stroke-width="4"/>` +
+            `<circle class="arc ${k}" cx="32" cy="32" r="${r}" fill="none" stroke-width="4" stroke-linecap="round" transform="rotate(-90 32 32)"/>`,
+        ).join('');
+        return (
+          `<button class="f" type="button" data-i="${i}"><svg viewBox="0 0 64 64" aria-hidden="true">${circles}` +
           `<clipPath id="face${i}"><circle cx="32" cy="32" r="16"/></clipPath>` +
-          `<image href="${f.pic}" x="16" y="16" width="32" height="32" clip-path="url(#face${i})" preserveAspectRatio="xMidYMid slice" opacity="${1 - fade}"/></svg>` +
-          `<b>${f.name}</b><small>${say(meet, 'Meet')}<br>${say(touch, 'Talk')}</small></button>`;
+          `<image href="${f.pic}" x="16" y="16" width="32" height="32" clip-path="url(#face${i})" preserveAspectRatio="xMidYMid slice"/></svg>` +
+          `<b>${f.name}</b><small><span class="m"></span><br><span class="t"></span></small></button>`
+        );
       }).join('');
-    }
-    document.getElementById('skip').addEventListener('input', (e) => { skip = Number(e.target.value); render(); });
-    document.getElementById('faces').addEventListener('click', (e) => {
-      const b = e.target.closest('.f');
-      if (!b) return;
-      const f = FRIENDS[Number(b.dataset.i)];
-      f.seen = -skip; f.touched = -skip;
+      const cards = [...facesEl.querySelectorAll('.f')];
+
+      function paint(card, k, r, s) {
+        const len = 2 * Math.PI * r;
+        const arc = card.querySelector(`.arc.${k}`);
+        const track = card.querySelector(`.track.${k}`);
+        const over = s.left < 0;
+        // Overdue: the ring has emptied, and only a scatter of orange embers is left on the plain track (like the
+        // app's dotted ring), so it can't be mistaken for a full one.
+        arc.style.strokeDasharray = over ? '0.01 9' : `${len * s.remaining} ${len}`;
+        arc.style.stroke = s.color;
+        arc.style.strokeOpacity = over || s.remaining > 0 ? 1 : 0;
+        track.style.stroke = 'var(--line)';
+        track.style.strokeOpacity = 1;
+      }
+      function render() {
+        const when = skip === 0 ? 'Today' : skip < 14 ? `+${skip} days` : `+${Math.round(skip / 7)} weeks`;
+        document.getElementById('skipOut').textContent = when;
+        document.getElementById('skip').setAttribute('aria-valuetext', skip === 0 ? 'Today' : `${when} from today`);
+        FRIENDS.forEach((f, i) => {
+          const card = cards[i];
+          const meet = ring(f.seen + skip, f.meet);
+          const touch = ring(f.touched + skip, f.touch);
+          const worst = Math.max(1 - meet.remaining, 1 - touch.remaining);
+          const fade = Math.min(0.55, Math.max(0, (worst - 0.8) * 1.4));
+          card.setAttribute(
+            'aria-label',
+            `${f.name}. ${say(meet, 'Meet up')}. ${say(touch, 'In touch')}. Tap to log a catch-up.`,
+          );
+          paint(card, 'meet', 28, meet);
+          paint(card, 'touch', 21, touch);
+          card.querySelector('image').style.opacity = 1 - fade;
+          card.querySelector('.m').textContent = say(meet, 'Meet');
+          card.querySelector('.t').textContent = say(touch, 'Talk');
+        });
+      }
+      const statusEl = document.getElementById('demoStatus');
+      document.getElementById('skip').addEventListener('input', (e) => {
+        skip = Number(e.target.value);
+        render();
+      });
+      facesEl.addEventListener('click', (e) => {
+        const b = e.target.closest('.f');
+        if (!b) return;
+        const f = FRIENDS[Number(b.dataset.i)];
+        f.seen = -skip;
+        f.touched = -skip;
+        render();
+        // Cleared first so the same message is read out again if the same face is tapped twice.
+        statusEl.textContent = '';
+        setTimeout(() => {
+          statusEl.textContent = `Logged a catch-up with ${f.name}.`;
+        }, 40);
+      });
       render();
-    });
-    render();
-  </script>
-</body>
+    </script>
+  </body>
 </html>
