@@ -1,0 +1,13 @@
+# OhHey
+
+> OhHey is an app for iPhone and Android that helps you keep in touch with close friends: a list of friends, notes, plans and gentle reminders. Your information stays on your phone.
+
+## Pages
+
+- [Home](https://sayohhey.com/): what OhHey is and who it is for
+- [Features](https://sayohhey.com/features.html): reminders to keep in touch with friends
+- [Keeping in touch with ADHD](https://sayohhey.com/adhd.html): how OhHey helps when you have ADHD
+- [What to say to a friend after months of silence](https://sayohhey.com/what-to-say-to-a-friend.html): example messages to get back in touch
+- [How often to keep in touch with friends](https://sayohhey.com/how-often-to-keep-in-touch.html): a simple rhythm for each friend
+- [Privacy policy](https://sayohhey.com/privacy.html): how OhHey handles your information
+- [Terms of use](https://sayohhey.com/terms.html): terms for using OhHey and OhHey Premium

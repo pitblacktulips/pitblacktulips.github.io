@@ -897,6 +897,13 @@
       .privacy .hl {
         color: var(--on-band-hl);
       }
+      .privacy .more {
+        margin: 1.5rem 0 0;
+      }
+      .privacy .more a {
+        color: var(--on-band);
+        text-underline-offset: 0.2em;
+      }
       .privacy dt {
         font-weight: 600;
       }
@@ -1092,10 +1099,12 @@
             "@id": "https://sayohhey.com/#website",
             "name": "OhHey",
             "url": "https://sayohhey.com/",
-            "inLanguage": "en-GB"
+            "inLanguage": "en-GB",
+            "publisher": { "@id": "https://sayohhey.com/#maker" }
           },
           {
             "@type": "MobileApplication",
+            "@id": "https://sayohhey.com/#app",
             "name": "OhHey",
             "url": "https://sayohhey.com/",
             "description": "A private iPhone and Android app that reminds you to keep in touch with close friends: who you haven’t seen in a while, who’s free when you are, and every birthday. No account, and everything stays on your phone.",
@@ -1103,11 +1112,22 @@
             "applicationCategory": "LifestyleApplication",
             "inLanguage": "en-GB",
             "screenshot": "https://sayohhey.com/images/app/home-light.webp",
+            "image": "https://sayohhey.com/images/og.png",
+            "creator": { "@id": "https://sayohhey.com/#maker" },
+            "publisher": { "@id": "https://sayohhey.com/#maker" },
             "offers": [
               { "@type": "Offer", "name": "Free, up to 6 friends", "price": "0", "priceCurrency": "GBP" },
               { "@type": "Offer", "name": "Premium, yearly", "price": "9.99", "priceCurrency": "GBP" },
               { "@type": "Offer", "name": "Premium, buy once", "price": "24.99", "priceCurrency": "GBP" }
             ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://sayohhey.com/#maker",
+            "name": "OhHey Labs",
+            "url": "https://ohheylabs.com/",
+            "brand": { "@type": "Brand", "name": "OhHey" },
+            "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "hello@sayohhey.com" }
           }
         ]
       }
@@ -1397,6 +1417,7 @@
               <dd>iCloud or Google Drive, in a folder only OhHey can open.</dd>
             </div>
           </dl>
+          <p class="more"><a href="privacy.html#leaves-your-phone">Everything that leaves your phone, in full</a></p>
         </div>
       </section>
 
@@ -1475,7 +1496,7 @@
       <div class="wrap">
         <span>© 2026 OhHey · Created by <a class="maker" href="https://ohheylabs.com/">OhHey Labs</a></span>
         <nav>
-          <a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a
+          <a href="features.html">Features</a><a href="adhd.html">ADHD</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a
           ><a href="mailto:hello@sayohhey.com">Contact</a>
         </nav>
       </div>

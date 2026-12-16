@@ -487,6 +487,11 @@ footer a.maker {
   border-radius: 26px 26px 0 0;
   box-shadow: 0 24px 40px -24px rgb(var(--shadow) / 0.5);
 }
+/* A single phone picture inside a text page (the ADHD page). */
+.doc-shot {
+  max-width: 360px;
+  margin: 8px 0 28px;
+}
 .spot h2 {
   margin: 0 0 14px;
   font-size: clamp(28px, 3.6vw, 40px);
@@ -686,6 +691,17 @@ footer a.maker {
   max-width: 60ch;
 }
 .pricing .fine a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+/* Links to the guides, at the foot of the features page. */
+.guides {
+  margin: 64px auto 0;
+  max-width: 60ch;
+  text-align: center;
+  color: var(--soft);
+}
+.guides a {
   color: var(--accent);
   text-underline-offset: 3px;
 }
