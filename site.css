@@ -13,6 +13,7 @@
   --fill: #dd7a4e;
   --on-fill: #23113a;
   --shadow: 35 17 58;
+  --plan-edge: #e9c9ae; /* the outline round the Premium plan, by day only */
   --sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -190,6 +191,31 @@ header.top {
   .nav ul {
     gap: 4px 12px;
     font-size: 13px;
+  }
+}
+
+/* The pages with an early-access button in the bar (the homepage and the features page): on a phone the links give way to it. */
+.btn.small {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+.nav.with-cta .btn {
+  margin-left: 18px;
+}
+@media (max-width: 780px) {
+  .nav.with-cta nav {
+    display: none;
+  }
+  .nav.with-cta .btn {
+    margin-left: auto;
+  }
+}
+@media (max-width: 350px) {
+  .nav.with-cta .btn.small {
+    padding: 0 12px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 }
 
@@ -570,6 +596,99 @@ footer a.maker {
   color: var(--ink);
   font-weight: 700;
 }
+/* Pricing: the two plans and the small print (the homepage has one line and links here). */
+.pricing {
+  margin-top: 96px;
+}
+.pricing h2 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.6vw, 40px);
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+  max-width: 760px;
+}
+@media (max-width: 640px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.plan {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.plan.pro {
+  background: var(--panel);
+}
+.plan .name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.plan .price {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.plan .once {
+  margin: -4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.plan .price small {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--soft);
+  letter-spacing: 0;
+}
+.plan ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15.5px;
+}
+.plan li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  color: var(--ink);
+}
+.plan li::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  margin-top: 0.3em;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.pricing .fine {
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--soft);
+  max-width: 60ch;
+}
+.pricing .fine a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
 .premium {
   margin: 48px auto 0;
   max-width: 60ch;
@@ -622,5 +741,9 @@ footer a.maker {
   .group {
     background: var(--card);
     box-shadow: 0 0 0 1px var(--line);
+  }
+  .plan.pro {
+    background: var(--card);
+    border-color: var(--plan-edge);
   }
 }

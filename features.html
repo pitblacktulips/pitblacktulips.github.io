@@ -35,7 +35,7 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <div class="wrap nav">
+      <div class="wrap nav with-cta">
         <a class="brand" href="./">
           <svg width="32" height="32" viewBox="13 11 76 78" aria-hidden="true">
             <defs>
@@ -62,10 +62,12 @@
         <nav aria-label="Main">
           <ul>
             <li><a href="./">Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="#pricing">Pricing</a></li>
             <li><a href="./#questions">Questions</a></li>
-            <li><a href="mailto:hello@sayohhey.com">Contact</a></li>
           </ul>
         </nav>
+        <a class="btn small" href="mailto:hello@sayohhey.com?subject=Early%20access">Get early access</a>
       </div>
     </header>
 
@@ -222,7 +224,9 @@
           <ul>
             <li><b>A daily nudge.</b> One friend at a time, at a time you choose, only when someone’s due.</li>
             <li><b>A weekly check-in.</b> “Who did you catch up with?” Ticked off in ten seconds.</li>
-            <li><b>Birthdays and important dates.</b> Anniversaries, a day to remember gently, an interview to ask about.</li>
+            <li>
+              <b>Birthdays and important dates.</b> Anniversaries, a day to remember gently, an interview to ask about.
+            </li>
             <li><b>Remind me.</b> About one person, on any day and time you pick.</li>
             <li><b>Buttons on reminders.</b> Message, Met up or Snooze, straight from the notification.</li>
           </ul>
@@ -234,7 +238,10 @@
             <li><b>Going through something.</b> Check in on a friend more often while they’re having a hard time.</li>
             <li><b>Take a break.</b> Pause reminders, and come back to a calm “welcome back”.</li>
             <li><b>Going away.</b> See who lives near where you’re heading, and plan to see them.</li>
-            <li><b>Snooze until next time.</b> Someone drifting for now? Start their countdown again, or wait for a plan you’ve made.</li>
+            <li>
+              <b>Snooze until next time.</b> Someone drifting for now? Start their countdown again, or wait for a plan
+              you’ve made.
+            </li>
             <li><b>No streaks.</b> Nothing to keep up, and no guilt for a busy month.</li>
           </ul>
         </section>
@@ -251,27 +258,54 @@
         </section>
       </div>
 
-      <p class="premium">
-        Every feature is free for up to six friends (plus people you live with). <a href="./#pricing">Premium</a> makes
-        room for as many as you like.
-      </p>
+      <section class="pricing" id="pricing">
+        <h2>Free for your closest six.</h2>
+        <p class="lede">Everything works in the free version. Premium makes room for everyone else.</p>
+        <div class="plans">
+          <div class="plan">
+            <span class="name">Free</span>
+            <div class="price">£0</div>
+            <ul>
+              <li>Up to 6 friends, plus people you live with</li>
+              <li>Every feature</li>
+              <li>No ads, no account</li>
+            </ul>
+          </div>
+          <div class="plan pro">
+            <span class="name">Premium</span>
+            <div class="price">£9.99 <small>a year</small></div>
+            <p class="once">or £24.99 once, yours for good</p>
+            <ul>
+              <li>As many friends as you like</li>
+              <li>Everything in Free</li>
+              <li>Supports a small, independent app</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fine">
+          Premium is a yearly subscription through the App Store or Google Play, priced in your local currency. It
+          renews automatically unless you cancel at least 24 hours before the end of the year, and you can cancel any
+          time in your store account. If it ends, you keep every friend you’ve added. Or buy it once, with a single
+          payment and nothing to renew. See the <a href="terms.html">terms of use</a>.
+        </p>
+      </section>
     </main>
 
     <section class="closing" aria-labelledby="try-it">
       <div class="wrap">
-        <h2 id="try-it">Be first to try it.</h2>
+        <h2 id="try-it">Say hey, and try it early.</h2>
         <p>
-          OhHey is coming to iPhone and Android. Drop us a line at <span class="mail">hello@sayohhey.com</span> and
-          we’ll let you know.
+          OhHey is coming to iPhone and Android. Email us and just say which phone you have. We’ll write back with an
+          invite for your phone.
         </p>
-        <a class="btn" href="mailto:hello@sayohhey.com?subject=Early%20access">Get early access</a>
+        <a class="btn" href="mailto:hello@sayohhey.com?subject=Early%20access">Email us for early access</a>
         <div class="getit">
           <div class="addr">
             <span class="mail">hello@sayohhey.com</span>
             <button class="copy" type="button" aria-label="Copy email address">Copy</button
             ><span class="copy-status sr-only" role="status" aria-live="polite"></span>
           </div>
-          <p class="next">It opens an email to us: just say which phone you have.</p>
+          <p class="next">The button opens an email in your mail app.</p>
         </div>
       </div>
     </section>
