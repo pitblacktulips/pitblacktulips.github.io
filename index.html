@@ -44,6 +44,7 @@
         --on-band-soft: #d8cfe6;
         --on-band-hl: #efa06f;
         --bezel: #23113a; /* the phone frame round the screenshot */
+        --shot: #f5f4f9; /* the app's own page colour in the pictures, so the box behind a cropped picture never shows as a rim */
         /* Rings and status: up to date, due this week, drifting (never red) */
         --ok: #21bd68;
         --soon: #dd9800;
@@ -65,6 +66,7 @@
           --on-band-soft: #bdb8d2;
           --on-band-hl: #efa06f;
           --bezel: #232736;
+          --shot: #12131c;
           --ok: #9adba0;
           --soon: #f7cb45;
           --over: #da8d50;
@@ -727,7 +729,7 @@
       /* The app pictures are shown near their real size and cropped to the part that matters, so the words in them are
    readable: the frame is a window onto the top of the screen, wider picture than frame, sides trimmed. */
       .frame {
-        background: var(--card);
+        background: var(--shot);
         border-radius: 34px;
         aspect-ratio: 1 / 1.08;
         overflow: hidden;
@@ -749,7 +751,13 @@
         display: block;
         flex: none;
         width: min(104%, 410px);
-        margin-top: -36px;
+        /* Crops off the phone's status bar (clock, battery), about a tenth of the picture's width, with a little to spare;
+   percentages here are of the box's width, and the picture is 104% of it up to 410px. */
+        margin-top: max(-12.5%, -49px);
+      }
+      /* A picture of a sheet: crop down to the sheet's top edge too, so the dimmed screen behind it doesn't show as a band. */
+      .frame.sheet picture {
+        margin-top: max(-16.1%, -63px);
       }
       .frame img {
         width: 100%;
@@ -759,6 +767,7 @@
         object-position: top;
       }
       .frame.center {
+        background: var(--card);
         align-items: center;
         padding: 24px;
         aspect-ratio: auto;
@@ -1275,7 +1284,7 @@
               <p>Say how often you’d like to meet up, and how often just to be in touch.</p>
             </div>
             <div class="step">
-              <div class="frame">
+              <div class="frame sheet">
                 <picture>
                   <source srcset="images/app/free-dark.webp" media="(prefers-color-scheme: dark)" />
                   <img
