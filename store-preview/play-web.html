@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>OhHey on Google Play in a browser (prototype)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { font-family: Roboto, 'Segoe UI', Arial, sans-serif; color: #202124; background: #fff; }
+      .note { background: #f1f3f4; color: #5f6368; font-size: 13px; text-align: center; padding: 8px 16px; }
+      .note a { color: #01875f; }
+      .bar { height: 64px; border-bottom: 1px solid #e8eaed; display: flex; align-items: center; padding: 0 24px; gap: 32px; color: #5f6368; font-size: 15px; }
+      .bar b { color: #202124; font-weight: 500; font-size: 20px; margin-right: 12px; }
+      .bar .on { color: #01875f; border-bottom: 3px solid #01875f; padding: 20px 0 17px; }
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 0 56px; }
+      .hero { position: relative; min-height: 480px; display: flex; align-items: center; }
+      .hero .banner { position: absolute; right: -56px; top: 0; width: 52%; height: 100%; background: url(img3/feature.png) right center / cover; }
+      .hero .banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 0, rgb(255 255 255 / .85) 18%, rgb(255 255 255 / 0) 55%); }
+      .hero .info { position: relative; z-index: 1; max-width: 560px; padding: 48px 0; }
+      h1 { font-size: 56px; font-weight: 500; line-height: 1.08; letter-spacing: -.01em; }
+      .dev { color: #01875f; font-weight: 500; font-size: 18px; margin-top: 16px; }
+      .small { color: #5f6368; font-size: 14px; margin-top: 4px; }
+      .stats { display: flex; gap: 0; margin: 28px 0 32px; }
+      .stats div { padding: 0 24px; border-left: 1px solid #dadce0; text-align: center; font-size: 13px; color: #5f6368; }
+      .stats div:first-child { border-left: 0; padding-left: 0; }
+      .stats b { display: block; font-size: 16px; color: #202124; font-weight: 500; margin-bottom: 4px; }
+      .stats .pegi { display: inline-block; background: #4caf50; color: #fff; font-size: 11px; font-weight: 700; padding: 1px 4px; border-radius: 2px; }
+      .buttons { display: flex; gap: 16px; align-items: center; }
+      .install { background: #01875f; color: #fff; padding: 11px 64px; border-radius: 8px; font-weight: 500; font-size: 15px; }
+      .ghost { color: #01875f; font-size: 15px; font-weight: 500; padding: 11px 8px; }
+      .devices { color: #5f6368; font-size: 13px; margin-top: 18px; }
+      .main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; padding: 24px 0 80px; }
+      .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+      .shots img { height: 360px; border-radius: 10px; border: 1px solid #e8eaed; flex: none; }
+      h2 { font-size: 22px; font-weight: 500; margin: 40px 0 16px; display: flex; align-items: center; gap: 12px; }
+      h2 span { color: #5f6368; font-size: 20px; }
+      .about p { font-size: 15px; line-height: 1.6; color: #3c4043; margin-bottom: 14px; white-space: pre-line; }
+      .updated { font-size: 14px; color: #3c4043; margin-top: 18px; }
+      .updated b { display: block; font-weight: 500; margin-bottom: 2px; }
+      .chips { display: flex; gap: 8px; margin-top: 20px; }
+      .chips span { border: 1px solid #dadce0; border-radius: 8px; padding: 6px 14px; font-size: 14px; color: #3c4043; }
+      .safety > p { font-size: 15px; color: #3c4043; line-height: 1.6; margin-bottom: 16px; }
+      .box { border: 1px solid #dadce0; border-radius: 8px; padding: 20px 24px; }
+      .row { display: flex; gap: 18px; padding: 10px 0; font-size: 14px; color: #3c4043; line-height: 1.45; }
+      .row i { font-style: normal; width: 24px; flex: none; text-align: center; color: #5f6368; }
+      .row b { display: block; color: #202124; font-weight: 500; }
+      .box a { display: block; color: #01875f; font-weight: 500; font-size: 14px; margin-top: 8px; }
+      .side h3 { font-size: 18px; font-weight: 500; margin: 40px 0 14px; }
+      .side .contact div { font-size: 14px; color: #3c4043; padding: 8px 0; }
+      .side .contact b { display: block; font-weight: 500; color: #202124; }
+      .reviews { font-size: 14px; color: #5f6368; }
+      @media (max-width: 900px) {
+        .wrap { padding: 0 20px; }
+        .hero { flex-direction: column; align-items: stretch; min-height: 0; }
+        .hero .banner { position: relative; right: 0; width: auto; height: 200px; margin: 0 -20px; order: -1; }
+        .hero .banner::before { display: none; }
+        h1 { font-size: 32px; }
+        .main { grid-template-columns: 1fr; gap: 0; }
+        .shots img { height: 300px; }
+        .bar span:not(.on) { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="note"><strong>Prototype, not a real store page.</strong> How OhHey could look on Google Play in a computer’s browser, with a new banner. <a href="tiimo-style.html">See the phone versions</a></p>
+    <div class="bar"><b>Play store</b><span>Games</span><span class="on">Apps</span><span>Movies &amp; TV</span><span>Books</span><span>Kids</span></div>
+    <div class="wrap">
+      <section class="hero">
+        <div class="banner"></div>
+        <div class="info">
+          <h1>OhHey: Reminders for Friends</h1>
+          <div class="dev">OhHey</div>
+          <div class="small">In-app purchases</div>
+          <div class="stats">
+            <div><b>New</b>No reviews yet</div>
+            <div><b><span class="pegi">3</span></b>PEGI 3</div>
+          </div>
+          <div class="buttons"><span class="install">Install</span><span class="ghost">Share</span><span class="ghost">Add to wishlist</span></div>
+          <div class="devices">This app is available for all of your devices</div>
+        </div>
+      </section>
+      <div class="main">
+        <div>
+          <div class="shots">
+            <img src="img2/android-1.jpg" alt="You didn’t fall out." />
+            <img src="img2/android-2.jpg" alt="Free tonight?" />
+            <img src="img2/android-3.jpg" alt="OhHey does the remembering" />
+            <img src="img2/android-4.jpg" alt="Know where you’re up to" />
+            <img src="img2/android-5.jpg" alt="Turn “we should” into plans" />
+            <img src="img2/android-6.jpg" alt="Friends far away?" />
+            <img src="img2/android-7.jpg" alt="Private by design." />
+          </div>
+          <section class="about">
+            <h2>About this app <span>→</span></h2>
+            <p>Gentle reminders to keep in touch with friends and family, and see who’s free.</p>
+            <p>Lost touch without meaning to?
+
+You didn’t fall out. You just stopped seeing each other. OhHey is a friend reminder app that keeps your closest friends (and family) in view, gives you a gentle nudge before too long goes by, and helps you turn “we should catch up” into real plans. No account, no ads, and it all stays on your phone.</p>
+            <div class="updated"><b>Updated on</b>(the day it’s published)</div>
+            <div class="chips"><span>Lifestyle</span></div>
+          </section>
+          <section class="safety">
+            <h2>Data safety <span>→</span></h2>
+            <p>Safety starts with understanding how developers collect and share your data. Data privacy and security practices may vary based on your use, region, and age. The developer provided this information and may update it over time.</p>
+            <div class="box">
+              <div class="row"><i>↗</i><div><b>No data shared with third parties</b>Learn more about how developers declare sharing</div></div>
+              <div class="row"><i>☁</i><div><b>This app may collect these data types</b>Financial info and App info and performance</div></div>
+              <div class="row"><i>🔒</i><div><b>Data is encrypted in transit</b></div></div>
+              <div class="row"><i>🗑</i><div><b>You can request that data be deleted</b></div></div>
+              <a>See details</a>
+            </div>
+          </section>
+          <section>
+            <h2>Ratings and reviews</h2>
+            <p class="reviews">Ratings and reviews appear once people have used the app.</p>
+          </section>
+        </div>
+        <aside class="side">
+          <h3>App support</h3>
+          <div class="contact">
+            <div><b>Website</b>sayohhey.com</div>
+            <div><b>Privacy policy</b>sayohhey.com/privacy</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>
