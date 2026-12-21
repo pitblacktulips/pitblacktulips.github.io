@@ -1,7 +1,10 @@
 /* The site's font, served from this site rather than Google Fonts (faster, and no request to Google).
    It is under the SIL Open Font License: see OFL-HankenGrotesk.txt.
    Hanken Grotesk is the app's own title font, so the site's lettering matches the app: Latin subset, one file per
-   weight (400 body, 600, 700 headings, 800 the logo and prices). A weight of 500 is drawn with the 400 file.
+   weight (400 body, 600, 700 buttons and bold words, 800 the logo and prices). A weight of 500 is drawn with the 400 file.
+
+   Headings are Fraunces (owner, 21 Dec 2026), also under the SIL Open Font License: see OFL-Fraunces.txt. One file, Latin
+   subset, fixed to its soft setting (SOFT 100, WONK 0), weights 300 to 600, optical size 9 to 144.
 */
 @font-face {
   font-family: 'Hanken Grotesk';
@@ -30,4 +33,11 @@
   font-weight: 800;
   font-display: swap;
   src: url(hanken-grotesk-800-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(fraunces-soft-latin.woff2) format('woff2');
 }
