@@ -30,6 +30,15 @@
       .feat { flex: none; width: 300px; }
       .feat .banner { width: 300px; aspect-ratio: 1024 / 500; border-radius: 14px; background-size: cover; background-position: center; }
       .ours { background-image: url(img3/feature.png); }
+      body.b .ours { background-image: url(img3/feature-b.png); }
+      .compare { max-width: 900px; margin: 18px auto 0; padding: 0 16px; text-align: center; }
+      .switch { display: inline-flex; background: #fff; border-radius: 99px; padding: 4px; box-shadow: 0 4px 14px rgb(0 0 0 / .08); }
+      .switch button { border: 0; background: none; font: 500 14px Roboto, Arial, sans-serif; padding: 9px 18px; border-radius: 99px; cursor: pointer; color: #555; }
+      .switch button.on { background: #01875f; color: #fff; }
+      .pair { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+      .pair figure { margin: 0; font-size: 13px; color: #555; }
+      .pair img.full { width: 420px; max-width: 100%; border-radius: 10px; display: block; margin-bottom: 8px; }
+      .pair img.inch { width: 96px; border-radius: 4px; vertical-align: middle; margin-left: 6px; }
       .other1 { background: linear-gradient(120deg, #7ab8f5, #4469d8); }
       .other2 { background: linear-gradient(120deg, #9be0b0, #2f9d6a); }
       .meta { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
@@ -72,6 +81,13 @@
   </head>
   <body>
     <p class="note"><strong>Prototype, not real store pages.</strong> Where Google Play can show OhHey’s banner (the “feature graphic”). It isn’t on OhHey’s own listing page; it turns up in these places instead, and usually whole. Google changes these layouts from time to time, so treat them as typical, not exact. <a href="play-web.html">Google Play on a computer</a> · <a href="tiimo-style.html">Store pictures</a></p>
+    <div class="compare">
+      <div class="switch"><button id="ba" class="on">Current banner (phones)</button><button id="bb">New banner (no phones)</button></div>
+      <div class="pair">
+        <figure><img class="full" src="img3/feature.png" alt="" />Current · shrunk to about an inch: <img class="inch" src="img3/feature.png" alt="" /></figure>
+        <figure><img class="full" src="img3/feature-b.png" alt="" />New · shrunk to about an inch: <img class="inch" src="img3/feature-b.png" alt="" /></figure>
+      </div>
+    </div>
     <div class="grid">
       <section class="case">
         <h2>1. A featured list in the Play app</h2>
@@ -134,5 +150,10 @@
         <p class="caveat">Not shown: Google can also use the banner in its own adverts and promotions (for example if you ever run Google Ads for the app). In all of these it can trim the edges a little, which is why the words sit well inside them.</p>
       </section>
     </div>
+  <script>
+      const pick = (b) => { document.body.classList.toggle('b', b); ba.classList.toggle('on', !b); bb.classList.toggle('on', b); };
+      ba.onclick = () => pick(false); bb.onclick = () => pick(true);
+      if (location.hash === '#new') pick(true);
+    </script>
   </body>
 </html>
