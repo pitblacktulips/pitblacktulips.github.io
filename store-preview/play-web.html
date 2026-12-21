@@ -15,9 +15,9 @@
       .bar .on { color: #01875f; border-bottom: 3px solid #01875f; padding: 20px 0 17px; }
       .wrap { max-width: 1200px; margin: 0 auto; padding: 0 56px; }
       .hero { position: relative; min-height: 480px; display: flex; align-items: center; }
-      .hero .banner { position: absolute; right: -56px; top: 0; width: 52%; height: 100%; background: url(img3/feature.png) right center / cover; }
-      .hero .banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #fff 0, rgb(255 255 255 / .85) 18%, rgb(255 255 255 / 0) 55%); }
-      .hero .info { position: relative; z-index: 1; max-width: 560px; padding: 48px 0; }
+      .hero { justify-content: space-between; }
+      .bigicon { order: 2; width: 240px; height: 240px; border-radius: 48px; box-shadow: 0 12px 24px -8px rgb(0 0 0 / .3); }
+            .hero .info { position: relative; z-index: 1; max-width: 560px; padding: 48px 0; }
       h1 { font-size: 56px; font-weight: 500; line-height: 1.08; letter-spacing: -.01em; }
       .dev { color: #01875f; font-weight: 500; font-size: 18px; margin-top: 16px; }
       .small { color: #5f6368; font-size: 14px; margin-top: 4px; }
@@ -46,6 +46,9 @@
       .row i { font-style: normal; width: 24px; flex: none; text-align: center; color: #5f6368; }
       .row b { display: block; color: #202124; font-weight: 500; }
       .box a { display: block; color: #01875f; font-weight: 500; font-size: 14px; margin-top: 8px; }
+      .rated { border: 1px solid #dadce0; border-radius: 12px; padding: 20px; display: flex; gap: 14px; font-size: 14px; color: #3c4043; line-height: 1.6; margin-top: 24px; }
+      .rated > b { border: 2px solid #202124; padding: 2px 6px; font-size: 20px; height: fit-content; }
+      .rated strong { font-size: 20px; font-weight: 400; color: #202124; }
       .side h3 { font-size: 18px; font-weight: 500; margin: 40px 0 14px; }
       .side .contact div { font-size: 14px; color: #3c4043; padding: 8px 0; }
       .side .contact b { display: block; font-weight: 500; color: #202124; }
@@ -53,8 +56,7 @@
       @media (max-width: 900px) {
         .wrap { padding: 0 20px; }
         .hero { flex-direction: column; align-items: stretch; min-height: 0; }
-        .hero .banner { position: relative; right: 0; width: auto; height: 200px; margin: 0 -20px; order: -1; }
-        .hero .banner::before { display: none; }
+        .bigicon { order: -1; width: 96px; height: 96px; border-radius: 22px; margin-top: 20px; }
         h1 { font-size: 32px; }
         .main { grid-template-columns: 1fr; gap: 0; }
         .shots img { height: 300px; }
@@ -63,18 +65,18 @@
     </style>
   </head>
   <body>
-    <p class="note"><strong>Prototype, not a real store page.</strong> How OhHey could look on Google Play in a computer’s browser, with a new banner. <a href="tiimo-style.html">See the phone versions</a></p>
+    <p class="note"><strong>Prototype, not a real store page.</strong> How OhHey could look on Google Play in a computer’s browser, as it looks today: the icon on the right, no banner. <a href="tiimo-style.html">See the phone versions</a></p>
     <div class="bar"><b>Play store</b><span>Games</span><span class="on">Apps</span><span>Movies &amp; TV</span><span>Books</span><span>Kids</span></div>
     <div class="wrap">
       <section class="hero">
-        <div class="banner"></div>
+        <img class="bigicon" src="img/icon.png" alt="" />
         <div class="info">
           <h1>OhHey: Reminders for Friends</h1>
           <div class="dev">OhHey</div>
           <div class="small">In-app purchases</div>
           <div class="stats">
             <div><b>New</b>No reviews yet</div>
-            <div><b><span class="pegi">3</span></b>PEGI 3</div>
+            <div><b>3+</b>Rated for 3+</div>
           </div>
           <div class="buttons"><span class="install">Install</span><span class="ghost">Share</span><span class="ghost">Add to wishlist</span></div>
           <div class="devices">This app is available for all of your devices</div>
@@ -117,6 +119,7 @@ You didn’t fall out. You just stopped seeing each other. OhHey is a friend rem
           </section>
         </div>
         <aside class="side">
+          <div class="rated"><b>3+</b><div><strong>Rated for 3+</strong><br>In-app purchases</div></div>
           <h3>App support</h3>
           <div class="contact">
             <div><b>Website</b>sayohhey.com</div>
