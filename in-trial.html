@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- A trial for OhHey's testers. Nothing links here, it isn't in the sitemap, and it runs only its own script. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>OhHey plan link trial</title>
+    <meta name="description" content="A test page with a made-up plan." />
+    <meta property="og:title" content="A made-up plan, to test a link" />
+    <meta property="og:description" content="A trial page from OhHey. The plan isn’t real." />
+    <meta name="theme-color" content="#FFFAF8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12141C" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/app/icon-32.png?v=5" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="in-trial.css" />
+  </head>
+  <body>
+    <main class="trial">
+      <p class="note">Trial page. The plan is made up, and nothing you do here is sent to us.</p>
+      <h1 id="title">Plan link trial</h1>
+
+      <p class="note" id="nothing">
+        Did you tap a test link in a chat to get here? Then the end of the link was lost on the way. Please tell whoever
+        sent it which chat app you used.
+      </p>
+      <p class="strong" id="said" role="status"></p>
+      <textarea id="text" aria-label="Text to copy" rows="6" readonly hidden></textarea>
+
+      <section id="arrived" hidden>
+        <div class="box">
+          <p class="strong" id="what"></p>
+          <p id="when"></p>
+        </div>
+        <p class="result" id="result" role="status"></p>
+        <div class="stack" id="answers">
+          <button type="button" class="act main" data-reply="yes">Yes, I’m in</button>
+          <button type="button" class="act" data-reply="no">Can’t make it</button>
+        </div>
+        <a class="act" id="open" href="ohhey://">Open in OhHey</a>
+        <p class="small">
+          “Open in OhHey” should open the app on its Home screen. If nothing happens, or you
+          see an error, that’s useful to know too.
+        </p>
+        <button type="button" class="act" id="copy">Copy the result</button>
+      </section>
+
+      <section id="make">
+        <h2>Send yourself a test link</h2>
+        <p>Send each one to a chat, then tap it there. Try WhatsApp, Messages, Instagram and Messenger. If
+          the app isn’t in the list, choose Copy and paste it into the chat.</p>
+        <div class="stack">
+          <button type="button" class="act main" data-size="300">Send a short link</button>
+          <button type="button" class="act" data-size="800">Send a medium link</button>
+          <button type="button" class="act" data-size="1500">Send a long link</button>
+        </div>
+      </section>
+
+      <noscript><p>This page needs JavaScript to read the link.</p></noscript>
+    </main>
+    <script src="in-trial.js"></script>
+  </body>
+</html>
