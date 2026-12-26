@@ -206,7 +206,7 @@ header.top {
   margin-left: 18px;
 }
 @media (max-width: 780px) {
-  .nav.with-cta nav {
+  .nav.with-cta li:not(.keep) {
     display: none;
   }
   .nav.with-cta .btn {
@@ -218,6 +218,51 @@ header.top {
     padding: 0 12px;
     font-size: 13px;
     white-space: nowrap;
+  }
+}
+
+/* Room for "Guides" on one line: a tablet puts the tagline under the name, a phone lets it take two lines. It still wraps when text is enlarged. */
+@media (min-width: 781px) and (max-width: 940px) {
+  .nav.with-cta .name {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1.25;
+  }
+  .nav.with-cta .tagline {
+    font-size: 12.5px;
+  }
+  .nav.with-cta ul {
+    column-gap: 20px;
+  }
+}
+@media (max-width: 520px) {
+  .nav {
+    column-gap: 10px;
+  }
+  .nav .brand {
+    flex: 1 1 0;
+    min-width: 98px;
+  }
+  .nav ul {
+    column-gap: 11px;
+  }
+  .nav.with-cta .btn.small {
+    margin-left: 2px;
+    padding: 0 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 350px) {
+  .nav {
+    column-gap: 7px;
+  }
+  .nav ul {
+    column-gap: 8px;
+  }
+  .nav.with-cta .btn.small {
+    padding: 0 10px;
+    font-size: 13px;
   }
 }
 
@@ -706,6 +751,7 @@ footer a.maker {
   text-align: center;
   color: var(--soft);
 }
+.group li a,
 .guides a {
   color: var(--accent);
   text-underline-offset: 3px;

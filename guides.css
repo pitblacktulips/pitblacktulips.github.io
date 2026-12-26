@@ -1,5 +1,6 @@
 /* The guides: a sunrise at the top with a picture for each, then an easy page to read. site.css has the colours. */
-.guide {
+.guide,
+.g-home {
   --sky: linear-gradient(180deg, #e9dcf5 0%, #f8dbe6 42%, #ffd2a4 82%, var(--page) 100%);
   --busy: #ece5f0;
   --raise: 0 14px 34px rgb(35 17 58 / 0.13);
@@ -322,7 +323,8 @@
 .g-thumb {
   display: grid;
   place-items: center;
-  padding: 22px 26px;
+  aspect-ratio: 480 / 340;
+  padding: 20px 32px;
   background: linear-gradient(180deg, #ecdff6, #fbdde3 55%, #ffd9b3);
 }
 .g-thumb .art {
@@ -368,6 +370,9 @@
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     align-items: stretch;
+  }
+  .g-card.wide .g-thumb {
+    aspect-ratio: auto;
   }
   .g-card.wide .art {
     max-width: 430px;
@@ -458,7 +463,8 @@
   }
 }
 @media (prefers-color-scheme: dark) {
-  .guide {
+  .guide,
+  .g-home {
     --sky: linear-gradient(180deg, #1f1b33 0%, var(--page) 100%);
     --busy: #333849;
     --raise: 0 14px 34px rgb(0 0 0 / 0.35);
@@ -494,5 +500,55 @@
 @media (min-width: 560px) and (max-width: 860px) {
   .g-hero .g-photo > img {
     aspect-ratio: 16 / 9;
+  }
+}
+
+/* Three of the guides on the homepage: side by side on a computer, a short list on a phone */
+.g-home-top {
+  margin-bottom: 32px;
+}
+.g-home-top p {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 18px;
+}
+.g-all {
+  margin-top: 28px;
+  font-weight: 600;
+}
+.g-all a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+@media (max-width: 860px) {
+  .g-home .g-grid {
+    gap: 14px;
+  }
+  .g-home .g-card a {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    align-items: center;
+  }
+  .g-home .g-thumb {
+    height: 100%;
+    aspect-ratio: auto;
+    padding: 8px;
+  }
+  .g-home .g-pic {
+    padding: 0;
+  }
+  .g-home .g-pic img {
+    min-height: 128px;
+    aspect-ratio: auto;
+  }
+  .g-home .g-words {
+    gap: 4px;
+    padding: 16px 18px;
+  }
+  .g-home .g-title {
+    font-size: 18px;
+  }
+  .g-home .g-desc {
+    display: none;
   }
 }
