@@ -383,26 +383,20 @@
   .g-card.wide .g-desc {
     font-size: 18px;
   }
-  .g-hub .g-card:nth-child(2),
-  .g-hub .g-card:nth-child(3),
-  .g-hub .g-card:nth-child(4),
-  .g-hub .g-card:nth-child(5),
-  .g-hub .g-card:nth-child(6) {
-    grid-column: span 3;
-  }
   .g-hub .g-grid {
     grid-template-columns: repeat(12, 1fr);
   }
   .g-hub .g-card.wide {
     grid-column: span 12;
   }
-  .g-hub .g-card:nth-child(2),
-  .g-hub .g-card:nth-child(3),
-  .g-hub .g-card:nth-child(4) {
+  /* nine */
+  .g-hub .g-card {
     grid-column: span 4;
   }
-  .g-hub .g-card:nth-child(5),
-  .g-hub .g-card:nth-child(6) {
+  .g-hub .g-card.wide {
+    grid-column: span 12;
+  }
+  .g-hub .g-card:nth-child(n + 8) {
     grid-column: span 6;
   }
 }
