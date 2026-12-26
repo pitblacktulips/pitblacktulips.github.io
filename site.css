@@ -768,3 +768,40 @@ footer a.maker {
     border-color: var(--plan-edge);
   }
 }
+
+/* The guides: a list of them, the way back to it, and each one's sources. */
+.doc .crumb {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+.doc .guide-list {
+  padding: 0;
+  list-style: none;
+}
+.doc .guide-list li {
+  margin: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.doc .guide-list a {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+}
+.doc .guide-list span {
+  color: var(--soft);
+}
+.doc .guide-list:last-of-type {
+  margin-bottom: 40px;
+}
+.doc .sources {
+  font-size: 15px;
+  color: var(--soft);
+}
+.doc sup {
+  line-height: 0;
+}
+.doc sup a {
+  padding: 6px 3px;
+  text-decoration: none;
+}

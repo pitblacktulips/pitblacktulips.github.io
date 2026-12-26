@@ -1,0 +1,483 @@
+/* The guides: a sunrise at the top with a picture for each, then an easy page to read. site.css has the colours. */
+.guide {
+  --sky: linear-gradient(180deg, #e9dcf5 0%, #f8dbe6 42%, #ffd2a4 82%, var(--page) 100%);
+  --busy: #ece5f0;
+  --raise: 0 14px 34px rgb(35 17 58 / 0.13);
+}
+.g-hero {
+  background: var(--sky);
+}
+.g-in {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: 64px 120px;
+}
+.g-hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.08;
+}
+.g-hero .lede {
+  max-width: 34em;
+  margin-top: 18px;
+  color: var(--ink);
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.5;
+}
+.g-hero .crumb {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.g-hero .crumb a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.g-meta {
+  margin: 20px 0 0;
+  font-size: 15px;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--sans);
+}
+.art .disc,
+.art .card,
+.art .chip {
+  fill: var(--card);
+}
+.art .card,
+.art .hot {
+  filter: drop-shadow(0 10px 18px rgb(35 17 58 / 0.12));
+}
+.art .trail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 13;
+  opacity: 0.45;
+}
+.art .busy {
+  fill: var(--busy);
+}
+.art .blank {
+  fill: var(--busy);
+}
+.art .chip2 {
+  fill: var(--panel);
+}
+.art .hot {
+  fill: var(--fill);
+}
+.art text {
+  fill: var(--ink);
+}
+.art .t {
+  font-size: 14px;
+  font-weight: 700;
+}
+.art .b {
+  font-size: 16px;
+  font-weight: 700;
+}
+.art .s {
+  fill: var(--soft);
+  font-size: 12.5px;
+}
+.art .ink {
+  fill: var(--ink);
+  font-weight: 700;
+}
+.art .big {
+  font-family: var(--display);
+  font-size: 38px;
+}
+.art .h {
+  fill: var(--on-fill);
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.art .h2 {
+  fill: var(--on-fill);
+  font-size: 13px;
+}
+
+/* A photo, with one small thing from the app on its corner */
+.g-photo {
+  position: relative;
+  margin: 0;
+}
+.g-photo > img,
+.g-space {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 30px;
+  object-fit: cover;
+  box-shadow: var(--raise);
+}
+.g-space {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  padding: 24px;
+  border: 2px dashed rgb(35 17 58 / 0.3);
+  background: rgb(255 255 255 / 0.45);
+  color: #23113a;
+  text-align: center;
+  box-shadow: none;
+}
+.g-pill {
+  position: absolute;
+  left: -18px;
+  bottom: 26px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 22px 12px 12px;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.3;
+  box-shadow: var(--raise);
+}
+.g-pill img {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  outline: 3px solid #1fb574;
+}
+.g-pill b {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+}
+.g-body .g-photo {
+  margin: 40px 0;
+}
+.g-body .g-photo > img,
+.g-body .g-space {
+  aspect-ratio: 3 / 2;
+}
+
+/* The words */
+.doc.g-body {
+  max-width: 740px;
+  padding-block: 8px 40px;
+  font-size: 18.5px;
+  line-height: 1.7;
+}
+.g-body h2 {
+  margin-top: 56px;
+  font-size: clamp(25px, 3vw, 31px);
+  line-height: 1.22;
+}
+.g-body > h2:first-child {
+  margin-top: 0;
+}
+.g-stat {
+  display: grid;
+  gap: 18px;
+  margin: 32px 0;
+  padding: 30px 32px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #fde7ee, #ffe0bf);
+  color: #23113a;
+}
+.g-stat p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.g-stat strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #23113a;
+  font-family: var(--display);
+  font-size: clamp(36px, 6vw, 52px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.doc .g-stat a {
+  color: #8a380c;
+}
+.g-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.g-dots i {
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgb(35 17 58 / 0.22);
+  border-radius: 50%;
+}
+.g-dots .on {
+  border-color: #dd7a4e;
+  background: #dd7a4e;
+}
+.g-tip {
+  margin: 28px 0;
+  padding: 22px 26px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--raise);
+}
+.g-tip p {
+  margin: 0;
+}
+.g-tip .g-tip-h {
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+.g-chat {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+  margin: 24px 0;
+}
+.g-chat p {
+  max-width: 88%;
+  margin: 0;
+  padding: 13px 20px;
+  border-radius: 22px 22px 6px;
+  background: var(--fill);
+  color: var(--on-fill);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.g-app {
+  margin: 64px 0 0;
+  padding: 36px 38px;
+  border-radius: 28px;
+  background: #23113a;
+  color: #f2eee8;
+}
+.g-app h2 {
+  margin-top: 0;
+  color: #fff;
+}
+.g-app p:last-child {
+  margin-bottom: 0;
+}
+.doc .g-app a {
+  color: #ffb387;
+}
+.g-body .sources {
+  margin-top: 8px;
+}
+
+.g-after {
+  margin-top: -4px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+/* The guides as cards */
+.g-more {
+  padding-block: 24px 40px;
+}
+.g-more h2 {
+  margin: 24px 0 22px;
+  font-size: 30px;
+}
+.g-hub {
+  margin-top: -72px;
+  padding-top: 0;
+}
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.g-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--raise);
+  text-decoration: none;
+}
+.g-thumb {
+  display: grid;
+  place-items: center;
+  padding: 22px 26px;
+  background: linear-gradient(180deg, #ecdff6, #fbdde3 55%, #ffd9b3);
+}
+.g-thumb .art {
+  max-width: 340px;
+}
+.g-pic {
+  display: block;
+  padding: 0;
+}
+.g-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 480 / 340;
+  object-fit: cover;
+}
+.g-words {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 22px 24px 26px;
+}
+.g-kind {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+.g-title {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.g-desc {
+  color: var(--soft);
+  font-size: 16px;
+}
+@media (min-width: 861px) {
+  .g-card.wide {
+    grid-column: span 3;
+  }
+  .g-card.wide a {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: stretch;
+  }
+  .g-card.wide .art {
+    max-width: 430px;
+  }
+  .g-card.wide .g-words {
+    justify-content: center;
+    padding: 40px 48px;
+  }
+  .g-card.wide .g-title {
+    font-size: 38px;
+    line-height: 1.12;
+  }
+  .g-card.wide .g-desc {
+    font-size: 18px;
+  }
+  .g-hub .g-card:nth-child(2),
+  .g-hub .g-card:nth-child(3),
+  .g-hub .g-card:nth-child(4),
+  .g-hub .g-card:nth-child(5),
+  .g-hub .g-card:nth-child(6) {
+    grid-column: span 3;
+  }
+  .g-hub .g-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .g-hub .g-card.wide {
+    grid-column: span 12;
+  }
+  .g-hub .g-card:nth-child(2),
+  .g-hub .g-card:nth-child(3),
+  .g-hub .g-card:nth-child(4) {
+    grid-column: span 4;
+  }
+  .g-hub .g-card:nth-child(5),
+  .g-hub .g-card:nth-child(6) {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 860px) {
+  .g-in {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 32px 72px;
+  }
+  .g-art {
+    max-width: 520px;
+  }
+  .g-art:has(.g-photo) {
+    max-width: none;
+  }
+  .g-pill {
+    left: 14px;
+    bottom: -26px;
+  }
+  .g-grid {
+    grid-template-columns: 1fr;
+  }
+  .g-hub {
+    margin-top: -40px;
+  }
+  .g-app {
+    margin-inline: -8px;
+    padding: 28px 24px;
+  }
+  .doc.g-body {
+    font-size: 17.5px;
+  }
+}
+
+/* The rings fill and the main thing arrives, once. Nothing moves with Reduce Motion on. */
+@media (prefers-reduced-motion: no-preference) {
+  .g-hero .arc {
+    animation: g-fill 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .g-hero .pop {
+    animation: g-rise 0.8s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .g-card a {
+    transition: transform 0.25s ease;
+  }
+  .g-card a:hover {
+    transform: translateY(-4px);
+  }
+}
+@keyframes g-fill {
+  from {
+    stroke-dashoffset: 400;
+  }
+}
+@keyframes g-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .guide {
+    --sky: linear-gradient(180deg, #171529 0%, #33203f 45%, #7a4330 84%, var(--page) 100%);
+    --busy: #333849;
+    --raise: 0 14px 34px rgb(0 0 0 / 0.35);
+  }
+  .g-thumb {
+    background: linear-gradient(180deg, #221d38, #43294a 55%, #7a4a35);
+  }
+  .g-app {
+    background: #2a1b45;
+  }
+}
+@media (min-width: 560px) and (max-width: 860px) {
+  .g-hero .g-photo > img {
+    aspect-ratio: 16 / 9;
+  }
+}
