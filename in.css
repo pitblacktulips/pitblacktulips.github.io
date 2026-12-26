@@ -1,0 +1,418 @@
+/* The plan link's page only (in.html). Colours, fonts and buttons come from site.css. Sizes are in rem, so a larger
+   text setting enlarges everything. */
+body {
+  font-size: 1.0625rem;
+}
+.pl {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
+}
+header.top.pl {
+  border: 0;
+  padding-top: 8px;
+}
+.brand {
+  min-height: 44px;
+  font-size: 1.25rem;
+}
+.brand img {
+  border-radius: 9px;
+}
+main.pl {
+  padding-top: 16px;
+  padding-bottom: 40px;
+  overflow-wrap: anywhere;
+  /* The same for iPhones before iOS 15.4, which don't know "anywhere". */
+  word-break: break-word;
+}
+[hidden] {
+  display: none !important;
+}
+.pl h1 {
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  margin: 0 0 16px;
+  line-height: 1.18;
+}
+.pl h2 {
+  font-size: 1.375rem;
+  margin: 0 0 8px;
+}
+.pl h1:focus,
+.pl h2:focus {
+  outline: none;
+}
+.pl h1:focus-visible,
+.pl h2:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.kicker {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.soft {
+  color: var(--soft);
+}
+.strong {
+  font-weight: 700;
+}
+main p:empty:not([role]) {
+  display: none;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 20px 4px;
+  margin: 0 0 16px;
+}
+.when {
+  font-weight: 700;
+  font-size: 1.1875rem;
+}
+.notice {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+/* Said beside the plan itself: it goes between two people, not through OhHey. */
+.private {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 16px;
+}
+.lock {
+  flex: none;
+  margin-top: 0.2em;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.why {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 18px 20px 6px;
+  margin: 0 0 16px;
+}
+.why ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.why li {
+  margin: 0 0 12px;
+}
+.stack {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+.pl .btn {
+  width: 100%;
+  min-height: 3rem;
+  padding: 10px 20px;
+  border: 1.5px solid var(--fill);
+  font: 700 1.0625rem/1.3 var(--sans);
+  text-align: center;
+  cursor: pointer;
+}
+.pl .btn:hover {
+  transform: none;
+}
+.pl .btn.second {
+  background: var(--card);
+  border-color: var(--soft);
+  color: var(--ink);
+}
+/* The chosen answer: a heavier edge and a tick, so it doesn't rely on colour. */
+.pl .btn[aria-pressed='true'] {
+  border: 3px solid var(--ink);
+}
+.pl .btn[aria-pressed='true']::before {
+  content: '✓';
+  content: '✓' / '';
+}
+label {
+  display: block;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 3rem;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--soft);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: 1.0625rem/1.4 var(--sans);
+}
+input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea {
+  resize: vertical;
+}
+.error {
+  color: var(--accent);
+  font-weight: 700;
+}
+form .btn {
+  margin-bottom: 16px;
+}
+#answer {
+  margin: 0 0 24px;
+}
+.link {
+  font-size: 0.875rem;
+  color: var(--soft);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 10px 12px;
+  word-break: break-all;
+}
+/* The invitation: the plan on a dawn sky (a night one in dark mode), like a card through the door. */
+.invite {
+  --sky: linear-gradient(180deg, #ede7fb 0%, #fbe3e6 52%, #ffd9b8 100%);
+  --hill-far: #f3b48c;
+  --hill-near: #dd7a4e;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 24px 22px 0;
+  margin: 4px 0 20px;
+  background: var(--sky);
+  box-shadow: 0 24px 48px -28px rgb(var(--shadow) / 0.45);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+}
+.words {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.words p {
+  margin: 0 0 6px;
+}
+.tile {
+  flex: none;
+  width: 4rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--card);
+  text-align: center;
+  box-shadow: 0 8px 18px -10px rgb(var(--shadow) / 0.5);
+}
+.tile span {
+  display: block;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.tile-month {
+  padding: 3px 0;
+  background: var(--fill);
+  color: var(--on-fill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.tile-day {
+  padding: 4px 0 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.scene {
+  display: block;
+  width: calc(100% + 44px);
+  height: 120px;
+  margin: 4px -22px 0;
+}
+.hill.far {
+  fill: var(--hill-far);
+}
+.hill.near {
+  fill: var(--hill-near);
+}
+.halo {
+  fill: #ffb648;
+  opacity: 0.22;
+}
+.smile {
+  fill: none;
+  stroke: #23113a;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+.stars {
+  display: none;
+  fill: #f2eee8;
+}
+.sun {
+  transform: translateY(14px);
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+[data-said='yes'] .sun {
+  transform: translateY(-8px);
+}
+/* "Can't make it" and "Another time" side by side, or one above the other when the text is too large to fit. */
+.answers {
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+}
+.answers .btn:first-child {
+  grid-column: 1 / -1;
+  min-height: 3.5rem;
+  font-size: 1.1875rem;
+}
+.pl .btn:active {
+  transform: scale(0.98);
+}
+/* What OhHey is and how to get it, after everything needed to answer. */
+.get {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 26px 22px 0;
+  margin: 8px 0 20px;
+  background: var(--card);
+  box-shadow: 0 24px 48px -32px rgb(var(--shadow) / 0.4);
+}
+.get h2 {
+  font-size: clamp(1.625rem, 7.4vw, 2rem);
+  line-height: 1.18;
+}
+.points {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.points li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 1.75rem;
+}
+.points li::before {
+  content: '✓';
+  content: '✓' / '';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.small {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+}
+.more {
+  margin: 0 0 12px;
+}
+.phone {
+  width: min(250px, 84%);
+  height: 330px;
+  overflow: hidden;
+  margin: 0 auto;
+  padding: 8px 8px 0;
+  border-radius: 38px 38px 0 0;
+  background: #1b1326;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 30px 30px 0 0;
+}
+@media (prefers-color-scheme: dark) {
+  .invite {
+    --sky: linear-gradient(180deg, #211f3d 0%, #38263f 55%, #54332c 100%);
+    --hill-far: #7c4a35;
+    --hill-near: #452a2a;
+    box-shadow: none;
+  }
+  .stars {
+    display: block;
+    opacity: 0.8;
+  }
+  .get,
+  .tile {
+    box-shadow: none;
+  }
+  .phone {
+    background: #343a50;
+  }
+}
+/* A gentle arrival: the card settles, then the sun comes up. */
+@media (prefers-reduced-motion: no-preference) {
+  .invite {
+    animation: settle 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  .sun {
+    animation: rise 1.1s 0.2s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun {
+    transition: none;
+  }
+  .pl .btn:active {
+    transform: none;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(80px);
+  }
+}
+.more a,
+.open a,
+footer a {
+  display: inline-block;
+  padding: 10px 0;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.open {
+  font-size: 0.9375rem;
+}
+#reply-open {
+  margin-bottom: 16px;
+}
+footer {
+  font-size: 0.875rem;
+}
+footer .pl {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+/* Narrow phones: less padding, so a date still fits with large text. */
+@media (max-width: 360px) {
+  .card {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  input {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
