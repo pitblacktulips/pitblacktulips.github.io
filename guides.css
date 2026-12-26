@@ -465,12 +465,33 @@
 }
 @media (prefers-color-scheme: dark) {
   .guide {
-    --sky: linear-gradient(180deg, #171529 0%, #33203f 45%, #7a4330 84%, var(--page) 100%);
+    --sky: linear-gradient(180deg, #1f1b33 0%, var(--page) 100%);
     --busy: #333849;
     --raise: 0 14px 34px rgb(0 0 0 / 0.35);
   }
   .g-thumb {
-    background: linear-gradient(180deg, #221d38, #43294a 55%, #7a4a35);
+    background: #211d35;
+  }
+  .g-stat {
+    background: #2a2540;
+    color: #f2eee8;
+  }
+  .g-stat strong {
+    color: #fff;
+  }
+  .doc .g-stat a {
+    color: #ffb387;
+  }
+  .g-dots i {
+    border-color: rgb(255 255 255 / 0.28);
+  }
+  .g-dots .on {
+    border-color: #e58a58;
+    background: #e58a58;
+  }
+  /* A plain night: no warm glow rising behind the words. */
+  body:has(.guide)::before {
+    display: none;
   }
   .g-app {
     background: #2a1b45;
