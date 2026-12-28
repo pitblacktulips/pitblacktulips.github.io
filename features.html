@@ -337,7 +337,7 @@
         <div class="plans">
           <div class="plan">
             <span class="name">Free</span>
-            <div class="price">£0</div>
+            <div class="price" data-us="$0">£0</div>
             <ul>
               <li>Up to 6 friends, plus people you live with</li>
               <li>Every feature</li>
@@ -346,9 +346,9 @@
           </div>
           <div class="plan pro">
             <span class="name">Premium</span>
-            <div class="price">£14.99 <small>a year</small></div>
-            <p class="once">or £39.99 once, yours for good</p>
-            <p class="us">In the US: $19.99 a year, or $49.99 once, plus any sales tax</p>
+            <div class="price"><span data-us="$19.99">£14.99</span> <small>a year</small></div>
+            <p class="once" data-us="or $49.99 once, yours for good">or £39.99 once, yours for good</p>
+            <p class="us" data-uk="" data-us="Plus any sales tax">In the US: $19.99 a year, or $49.99 once, plus any sales tax</p>
             <ul>
               <li>As many friends as you like</li>
               <li>Everything in Free</li>
@@ -401,5 +401,6 @@
       </div>
     </footer>
     <script src="site.js" defer></script>
+    <script src="prices.js" defer></script>
   </body>
 </html>
