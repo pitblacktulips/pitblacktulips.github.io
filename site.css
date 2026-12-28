@@ -702,6 +702,11 @@ footer a.maker {
   font-weight: 600;
   color: var(--accent);
 }
+.plan .us {
+  margin: 6px 0 0;
+  color: var(--soft);
+  font-size: 14px;
+}
 .plan .price small {
   font-size: 16px;
   font-weight: 500;
