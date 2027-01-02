@@ -66,6 +66,254 @@
         ]
       }
     </script>
+    <style>
+      /* The rings demo, moved here from the homepage */
+      :root {
+        --ok: #21bd68;
+        --soon: #dd9800;
+        --over: #d0591d;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ok: #9adba0;
+          --soon: #f7cb45;
+          --over: #da8d50;
+        }
+      }
+      .rings {
+        padding-block: 88px 48px;
+      }
+      /* The rings section: the demo (tap a face, skip ahead) beside what the rings mean */
+      @media (min-width: 921px) {
+        .demo {
+          align-self: start;
+          margin-top: 8px;
+        }
+      }
+      .demo {
+        background: var(--card);
+        border-radius: 28px;
+        padding: 24px 22px 18px;
+        box-shadow:
+          0 30px 60px -36px rgb(var(--shadow) / 0.4),
+          0 0 0 1px var(--line);
+      }
+      .demo-head b {
+        font-size: 18px;
+        color: var(--ink);
+      }
+      .faces {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        margin-top: 16px;
+      }
+      .f {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        background: none;
+        border: 0;
+        padding: 8px 0;
+        border-radius: 16px;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .f:hover {
+        background: var(--panel);
+      }
+      .f svg {
+        width: 100%;
+        max-width: 76px;
+        height: auto;
+      }
+      .f circle {
+        transition:
+          stroke-dasharray 0.5s ease,
+          stroke 0.5s ease,
+          stroke-opacity 0.5s ease;
+      }
+      .f image {
+        transition: opacity 0.5s ease;
+      }
+      .f b {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .f small {
+        font-size: 12px;
+        color: var(--soft);
+        line-height: 1.3;
+        text-align: center;
+        min-height: 32px;
+        font-variant-numeric: tabular-nums;
+      }
+      .slider {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .slider label {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      /* The slider is drawn by hand so it can be a finger-sized target: the input is 44px tall, the thumb 24px, and the
+   visible line stays thin. */
+      .slider input {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .slider input::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 99px;
+        background: var(--line);
+      }
+      .slider input::-moz-range-track {
+        height: 6px;
+        border-radius: 99px;
+        background: var(--line);
+      }
+      .slider input::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        margin-top: -9px;
+        border-radius: 50%;
+        border: 3px solid var(--card);
+        background: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      .slider input::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 3px solid var(--card);
+        background: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+        box-sizing: content-box;
+      }
+      .slider output {
+        text-align: right;
+        color: var(--soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .k-ring {
+        display: inline-block;
+        flex: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 99px;
+        border: 2.5px solid var(--ok);
+      }
+      .k-ring.inner {
+        width: 10px;
+        height: 10px;
+        margin: 2px;
+        border-width: 2.5px;
+      }
+      .k-ring.big {
+        width: 26px;
+        height: 26px;
+        border-width: 4px;
+        margin-top: 2px;
+      }
+      .k-ring.inner.big {
+        width: 18px;
+        height: 18px;
+        margin: 6px 4px 0;
+      }
+
+      .rings-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+        gap: 72px;
+        align-items: center;
+      }
+      @media (max-width: 920px) {
+        .rings-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 40px;
+        }
+        .rings-copy {
+          order: -1;
+        }
+      }
+      .rings-copy h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.16;
+      }
+      .rings-copy .lead {
+        margin-top: 16px;
+        color: var(--soft);
+        font-size: 18px;
+        max-width: 48ch;
+      }
+      .ring-list {
+        list-style: none;
+        padding: 0;
+        margin: 28px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .ring-list li {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .ring-list b {
+        color: var(--ink);
+      }
+      .ring-colours {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .ring-colours li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ring-colours i {
+        width: 12px;
+        height: 12px;
+        border-radius: 99px;
+      }
+      .ring-colours b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .rings-copy .hint {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .rings-copy .hint b {
+        color: var(--ink);
+      }
+    </style>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -138,6 +386,52 @@
             <li>Your own pace for each friend: weekly, monthly, twice a year</li>
             <li>A gentle nudge before anyone drifts, never a pile of guilt</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="rings" id="rings">
+        <div class="rings-grid">
+          <div class="demo" role="group" aria-label="Try it: the rings round each friend">
+            <div class="demo-head"><b>Tap a face to catch up</b></div>
+            <div class="faces" id="faces"></div>
+            <p class="sr-only" id="demoStatus" role="status" aria-live="polite"></p>
+            <div class="slider">
+              <label for="skip">Skip ahead</label>
+              <input id="skip" type="range" min="0" max="42" value="0" step="1" />
+              <output id="skipOut" for="skip">Today</output>
+            </div>
+          </div>
+          <div class="rings-copy">
+            <h2>Two rings round every friend.</h2>
+            <p class="lead">
+              Each ring is a countdown. It starts full when you catch up, and empties as the days pass, until it’s time
+              to get in touch again.
+            </p>
+            <ul class="ring-list">
+              <li>
+                <i class="k-ring outer big"></i>
+                <div>
+                  <b>The outer ring is for meeting up.</b> Full when you’ve just seen them, empty when it’s time to meet
+                  again: every month, say.
+                </div>
+              </li>
+              <li>
+                <i class="k-ring inner big"></i>
+                <div>
+                  <b>The inner ring is for keeping in touch.</b> A message, a call, a voice note. It runs on its own,
+                  shorter clock: every week, say.
+                </div>
+              </li>
+            </ul>
+            <ul class="ring-colours">
+              <li><i style="background: var(--ok)"></i><b>Green</b> plenty of time</li>
+              <li><i style="background: var(--soon)"></i><b>Gold</b> due within a week</li>
+              <li><i style="background: var(--over)"></i><b>Orange</b> drifting, and their face starts to fade</li>
+            </ul>
+            <p class="hint">
+              Drag <b>Skip ahead</b> to watch the rings drain, then tap a face to log a catch-up and fill them up again.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -348,7 +642,9 @@
             <span class="name">Premium</span>
             <div class="price"><span data-us="$19.99">£14.99</span> <small>a year</small></div>
             <p class="once" data-us="or $49.99 once, yours for good">or £39.99 once, yours for good</p>
-            <p class="us" data-uk="" data-us="Plus any sales tax">In the US: $19.99 a year, or $49.99 once, plus any sales tax</p>
+            <p class="us" data-uk="" data-us="Plus any sales tax">
+              In the US: $19.99 a year, or $49.99 once, plus any sales tax
+            </p>
             <ul>
               <li>As many friends as you like</li>
               <li>Everything in Free</li>
@@ -402,5 +698,109 @@
     </footer>
     <script src="site.js" defer></script>
     <script src="prices.js" defer></script>
+    <script>
+      // The rings demo: four friends, each with a meet-up and a keep-in-touch rhythm. The slider moves time forward;
+      // tapping someone logs a catch-up, and both rings fill back up.
+      const FRIENDS = [
+        { name: 'Sam', pic: 'images/friends/sam.webp', meet: 30, touch: 7, seen: 9, touched: 2 },
+        { name: 'Hannah', pic: 'images/friends/hannah.webp', meet: 14, touch: 7, seen: 5, touched: 1 },
+        { name: 'Jo', pic: 'images/friends/jo.webp', meet: 21, touch: 10, seen: 23, touched: 8 },
+        { name: 'Rob', pic: 'images/friends/rob.webp', meet: 60, touch: 30, seen: 4, touched: 4 },
+      ];
+      // The ring colours are the page's own (they change at night), so they stay as variables.
+      const COLORS = { ok: 'var(--ok)', soon: 'var(--soon)', over: 'var(--over)' };
+      let skip = 0;
+
+      // Days since the last catch-up can't be negative. A catch-up logged while skipped ahead (say at +6 weeks) is in
+      // the "future" once you slide back to Today, so it counts as just now (0 days), and the ring shows full but
+      // never fuller. Without this, sliding back showed "Meet in 63d" for a 21-day rhythm.
+      function ring(since, every) {
+        const days = Math.max(0, since);
+        const left = every - days;
+        return {
+          left,
+          remaining: Math.max(0, Math.min(1, 1 - days / every)),
+          color: left < 0 ? COLORS.over : left <= 7 ? COLORS.soon : COLORS.ok,
+        };
+      }
+      const say = (s, label) =>
+        s.left < 0 ? `${label} ${-s.left}d over` : s.left === 0 ? `${label} today` : `${label} in ${s.left}d`;
+
+      // The faces are built once and then only updated, so keyboard focus stays on a tapped face and the rings
+      // can animate from one state to the next.
+      const facesEl = document.getElementById('faces');
+      const RINGS = [
+        ['meet', 28],
+        ['touch', 21],
+      ];
+      facesEl.innerHTML = FRIENDS.map((f, i) => {
+        const circles = RINGS.map(
+          ([k, r]) =>
+            `<circle class="track ${k}" cx="32" cy="32" r="${r}" fill="none" stroke-width="4"/>` +
+            `<circle class="arc ${k}" cx="32" cy="32" r="${r}" fill="none" stroke-width="4" stroke-linecap="round" transform="rotate(-90 32 32)"/>`,
+        ).join('');
+        return (
+          `<button class="f" type="button" data-i="${i}"><svg viewBox="0 0 64 64" aria-hidden="true">${circles}` +
+          `<clipPath id="face${i}"><circle cx="32" cy="32" r="16"/></clipPath>` +
+          `<image href="${f.pic}" x="16" y="16" width="32" height="32" clip-path="url(#face${i})" preserveAspectRatio="xMidYMid slice"/></svg>` +
+          `<b>${f.name}</b><small><span class="m"></span><br><span class="t"></span></small></button>`
+        );
+      }).join('');
+      const cards = [...facesEl.querySelectorAll('.f')];
+
+      function paint(card, k, r, s) {
+        const len = 2 * Math.PI * r;
+        const arc = card.querySelector(`.arc.${k}`);
+        const track = card.querySelector(`.track.${k}`);
+        const over = s.left < 0;
+        // Overdue: the ring has emptied, and only a scatter of orange embers is left on the plain track (like the
+        // app's dotted ring), so it can't be mistaken for a full one.
+        arc.style.strokeDasharray = over ? '0.01 9' : `${len * s.remaining} ${len}`;
+        arc.style.stroke = s.color;
+        arc.style.strokeOpacity = over || s.remaining > 0 ? 1 : 0;
+        track.style.stroke = 'var(--line)';
+        track.style.strokeOpacity = 1;
+      }
+      function render() {
+        const when = skip === 0 ? 'Today' : skip < 14 ? `+${skip} days` : `+${Math.round(skip / 7)} weeks`;
+        document.getElementById('skipOut').textContent = when;
+        document.getElementById('skip').setAttribute('aria-valuetext', skip === 0 ? 'Today' : `${when} from today`);
+        FRIENDS.forEach((f, i) => {
+          const card = cards[i];
+          const meet = ring(f.seen + skip, f.meet);
+          const touch = ring(f.touched + skip, f.touch);
+          const worst = Math.max(1 - meet.remaining, 1 - touch.remaining);
+          const fade = Math.min(0.55, Math.max(0, (worst - 0.8) * 1.4));
+          card.setAttribute(
+            'aria-label',
+            `${f.name}. ${say(meet, 'Meet up')}. ${say(touch, 'In touch')}. Tap to log a catch-up.`,
+          );
+          paint(card, 'meet', 28, meet);
+          paint(card, 'touch', 21, touch);
+          card.querySelector('image').style.opacity = 1 - fade;
+          card.querySelector('.m').textContent = say(meet, 'Meet');
+          card.querySelector('.t').textContent = say(touch, 'Talk');
+        });
+      }
+      const statusEl = document.getElementById('demoStatus');
+      document.getElementById('skip').addEventListener('input', (e) => {
+        skip = Number(e.target.value);
+        render();
+      });
+      facesEl.addEventListener('click', (e) => {
+        const b = e.target.closest('.f');
+        if (!b) return;
+        const f = FRIENDS[Number(b.dataset.i)];
+        f.seen = -skip;
+        f.touched = -skip;
+        render();
+        // Cleared first so the same message is read out again if the same face is tapped twice.
+        statusEl.textContent = '';
+        setTimeout(() => {
+          statusEl.textContent = `Logged a catch-up with ${f.name}.`;
+        }, 40);
+      });
+      render();
+    </script>
   </body>
 </html>
